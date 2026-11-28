@@ -1,0 +1,146 @@
+<!doctype html><html lang=en><head><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1">
+<title>Idea 07: Donor data cleanup and updating for nonprofits | Social Good Hackathon</title><link rel=preconnect href=https://fonts.googleapis.com><link rel=preconnect href=https://fonts.gstatic.com crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;800&family=Inter:wght@400;500;600;700;800&family=Lora:ital,wght@1,600&display=swap" rel=stylesheet>
+<style>
+@page{size:A4;margin:0}
+:root{--ink:#16323E;--deep:#10262F;--paper:#F7F4EE;--rust:#B5502D;--flame:#E8906B;--line:rgba(22,50,62,.12);
+--card:0 6px 18px rgba(22,50,62,.07);--wrap:1120px;--gut:40px;--gap:48px;--lab:14px;--col:48px}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--paper)}
+body{font:17px/1.6 Inter,"Segoe UI",Arial,sans-serif;color:var(--ink);-webkit-font-smoothing:antialiased;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+a:focus-visible,button:focus-visible{outline:2px solid var(--flame);outline-offset:3px}
+.sheet{min-height:100vh;display:flex;flex-direction:column;background:var(--paper)}
+.in{width:100%;max-width:calc(var(--wrap) + 2*var(--gut));margin:0 auto;padding-left:var(--gut);padding-right:var(--gut)}
+
+/* header band */
+.hd{flex:none;background:var(--deep);color:var(--paper);position:relative;overflow:hidden}
+.hd .mark{position:absolute;right:-90px;top:-110px;width:460px;opacity:.07;filter:brightness(0) invert(1);pointer-events:none}
+.hd .in{position:relative;display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"top top" "txt art";column-gap:64px;row-gap:40px;align-items:center;padding-top:24px;padding-bottom:56px}
+.top{grid-area:top;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:14px 20px}
+.logo{height:34px;display:block}
+.bar{display:flex;flex-wrap:wrap;gap:8px}
+.bar a,.bar button{font:600 14px/1 Inter,sans-serif;border-radius:999px;padding:10px 16px;border:1.5px solid rgba(247,244,238,.3);background:transparent;color:var(--paper);cursor:pointer;text-decoration:none}
+.bar a:hover,.bar button:hover{border-color:var(--paper)}
+.bar .p{background:var(--flame);border-color:var(--flame);color:var(--deep)}
+.txt{grid-area:txt;min-width:0}
+.eb{font:700 12px/1.4 Inter,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:var(--flame)}
+.hd h1{font:800 clamp(32px,4.2vw,56px)/1.06 Archivo,sans-serif;letter-spacing:-.028em;margin:14px 0 0;max-width:19ch;text-wrap:balance}
+.hd h1 em,.q em,.lead em{font-family:Lora,Georgia,serif;font-style:italic;font-weight:600;letter-spacing:-.01em}
+.hd h1 em{color:var(--flame)}
+.sub{color:rgba(247,244,238,.8);margin-top:18px;font-size:18px;line-height:1.5;max-width:52ch;text-wrap:balance}
+.art{grid-area:art;display:block;width:248px;border-radius:16px;border:3px solid rgba(247,244,238,.92);box-shadow:0 22px 44px rgba(0,0,0,.4);transform:rotate(2deg)}
+.art.wide{width:400px;aspect-ratio:16/9;object-fit:cover}
+
+/* body: one flex column, every section separated by the same --gap */
+.bd{flex:1 0 auto;display:flex}
+.bd .in{display:flex;flex-direction:column;gap:var(--gap);padding-top:var(--gap);padding-bottom:var(--gap)}
+.row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:var(--col);row-gap:var(--gap)}
+.sec{display:flex;flex-direction:column;min-width:0}
+h2{font:700 12px/1.2 Inter,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:var(--rust);margin:0 0 var(--lab)}
+.q{font:800 clamp(24px,2.3vw,30px)/1.18 Archivo,sans-serif;letter-spacing:-.02em;margin:0 0 12px;text-wrap:balance}
+.q em{color:var(--rust)}
+.lead{margin:0;max-width:62ch;text-wrap:pretty}
+.lead.big{font-size:1.16em;line-height:1.5}
+
+/* step cards: number and title on one line, equal widths */
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.step{display:flex;align-items:center;gap:14px;background:#fff;border-radius:14px;padding:14px 18px;box-shadow:var(--card)}
+.step b{flex:none;display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--flame);color:var(--deep);font:800 15px/1 Archivo,sans-serif}
+.step span{font:700 17px/1.25 Archivo,sans-serif}
+
+/* schedule + details: two matching cards, same top and bottom edge; the label column never wraps */
+.card{flex:1;margin:0;padding:8px 22px;list-style:none;background:#fff;border-radius:16px;box-shadow:var(--card);display:grid;grid-template-columns:max-content minmax(0,1fr);column-gap:22px;font-size:15px;line-height:1.45}
+.card>*{grid-column:1/-1;display:grid;grid-template-columns:subgrid;align-items:baseline;align-content:center;padding:11px 0;border-top:1px solid var(--line)}
+.card>*:first-child{border-top:0}
+.card b{font-weight:700;white-space:nowrap;font-variant-numeric:tabular-nums}
+.card dt{font:700 11px/1.45 Inter,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--rust);white-space:nowrap}
+.card dd{margin:0}
+.card span,.card dd{text-wrap:balance}
+
+.note{background:var(--ink);color:var(--paper);border-radius:14px;padding:16px 22px;font-size:16px;line-height:1.45;text-wrap:pretty}
+.note b{color:var(--flame)}
+.ideas{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(var(--rows),auto);grid-auto-flow:column;column-gap:var(--col);border-bottom:1px solid var(--line)}
+.ideas li{position:relative;padding:10px 0 10px 22px;border-top:1px solid var(--line);line-height:1.45}
+.ideas li::before{content:"";position:absolute;left:2px;top:calc(10px + .52em);width:7px;height:7px;border-radius:50%;background:var(--flame)}
+
+/* footer band */
+.ft{flex:none;background:var(--rust);color:#fff}
+.ft .in{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:18px 28px;padding-top:28px;padding-bottom:28px}
+.ft .big{font:800 24px/1.2 Archivo,sans-serif}
+.ft .small{font-size:15px;line-height:1.45;opacity:.92;margin-top:4px}
+.ft a{color:#fff;font-weight:700;text-decoration:none;border:2px solid #fff;border-radius:999px;padding:11px 22px;white-space:nowrap;font-size:15px;line-height:1}
+.ft a:hover{background:#fff;color:var(--rust)}
+
+@media screen and (max-width:980px){
+:root{--col:28px}
+.hd .in{column-gap:40px}
+.art{width:210px}.art.wide{width:300px}
+.card{padding:6px 18px;column-gap:16px;font-size:14.5px}
+}
+@media screen and (max-width:760px){
+:root{--gut:20px;--gap:36px;--lab:12px}
+body{font-size:16px}
+.hd .mark{width:300px;right:-80px;top:-70px}
+.hd .in{grid-template-columns:minmax(0,1fr);grid-template-areas:"top" "txt" "art";row-gap:28px;padding-top:20px;padding-bottom:44px}
+.logo{height:30px}
+.bar a,.bar button{font-size:13px;padding:9px 13px}
+.sub{font-size:16px;margin-top:14px}
+.art{width:min(58%,230px);margin-left:4px}.art.wide{width:min(100%,360px);margin-left:0}
+.row,.steps{grid-template-columns:minmax(0,1fr)}
+.steps{gap:10px}
+.step{padding:12px 16px}.step span{font-size:16px}
+.card{padding:6px 16px;column-gap:14px;font-size:14px}
+.card>*{padding:10px 0}
+.card dt{font-size:10.5px;letter-spacing:.12em}
+.ideas{grid-template-columns:minmax(0,1fr);grid-template-rows:none;grid-auto-flow:row}
+.ft .big{font-size:21px}
+}
+
+/* print: one full-bleed A4 page. Gaps stay fixed; the two cards take up whatever height is left. */
+@media print{
+:root{--gut:40px;--gap:30px;--lab:11px;--col:28px}
+html,body{width:210mm;height:297mm;overflow:hidden}
+body{font-size:14.5px;line-height:1.5}
+.noprint{display:none!important}
+.sheet{width:210mm;height:297mm;min-height:0;overflow:hidden}
+.in{max-width:none}
+.hd .mark{width:340px;right:-70px;top:-84px}
+.hd .in{grid-template-areas:"top art" "txt art";grid-template-rows:auto 1fr;column-gap:36px;row-gap:18px;padding-top:26px;padding-bottom:30px}
+.logo{height:28px}
+.eb{font-size:10px}
+.hd h1{font-size:34px;margin-top:10px;max-width:20ch}
+.sub{font-size:14px;margin-top:12px}
+.art{width:168px;border-radius:13px;border-width:2.5px;box-shadow:0 12px 26px rgba(0,0,0,.38)}
+.art.wide{width:270px}
+h2{font-size:10.5px}
+.q{font-size:23px;margin-bottom:9px}
+.lead.big{font-size:1.12em}
+.steps{gap:12px}
+.step{padding:13px 16px;gap:12px;border-radius:13px}
+.step b{width:28px;height:28px;font-size:13.5px}
+.step span{font-size:15px}
+.two{flex:1}
+.card{padding:6px 18px;column-gap:16px;font-size:12.5px;line-height:1.42;border-radius:14px}
+.card>*{padding:6px 0}
+.card dt{font-size:9.5px;line-height:1.42}
+.note{font-size:14px;padding:13px 20px;border-radius:13px}
+.ideas{font-size:13px}.ideas li{padding:5px 0 5px 18px}.ideas li::before{top:calc(5px + .52em);width:6px;height:6px}
+.ft .in{flex-wrap:nowrap;padding-top:20px;padding-bottom:20px}
+.ft .big{font-size:21px}
+.ft .small{font-size:13px;margin-top:2px}
+.ft a{font-size:13.5px;padding:10px 20px}
+}
+</style></head><body>
+<div class=sheet><header class=hd><img class=mark src="/assets/hackathon/ffg-mark-orange.svg" alt=""><div class=in>
+<div class=top><img class=logo src="/assets/hackathon/ffg-logo-allwhite.png" alt="Foundry for Good">
+<nav class="bar noprint"><a href="/hackathon/media">Back to videos</a><a href="07-donor-data.pdf" download>Download PDF</a><button class=p onclick="print()">Print</button></nav></div>
+<div class=txt><div class=eb>Social Good Hackathon · Idea 07 of 10</div><h1>Donor data cleanup and updating for nonprofits</h1><div class=sub>One of the ideas your team can build on January 23. Or bring your own.</div></div>
+<img class="art" src="/assets/hackathon/media/07-donor-data.jpg" alt=""></div></header><main class=bd><div class=in>
+<div class=row><section class=sec><h2>The problem</h2><p class=q>Bounced email? This ruins your <em>email score.</em></p><p class=lead>Donor lists fill up with duplicates, typos and old addresses. Clean them up <em>so that mail bounces don&#x27;t happen.</em></p></section>
+<section class=sec><h2>What you could build</h2><p class="lead big">A recurring cleanup service that <em>keeps a nonprofit&#x27;s donor records accurate</em> and <em>up to date.</em></p></section></div>
+<section class=sec><h2>How it could work</h2><div class=steps><div class=step><b>1</b><span>Duplicates merged</span></div><div class=step><b>2</b><span>Typos and addresses fixed</span></div><div class=step><b>3</b><span>Every month</span></div></div></section>
+<div class="row two"><section class=sec><h2>Your day at the hackathon</h2><ul class=card><li><b>Week before</b><span>Problem brief sent to every team</span></li><li><b>8:30 AM</b><span>Check-in</span></li><li><b>9:00 AM</b><span>Kickoff</span></li><li><b>9:00 AM to 3:00 PM</b><span>Build with your team (lunch 12:00 to 1:00 PM)</span></li><li><b>3:00 to 5:00 PM</b><span>Pitches to the judges</span></li><li><b>5:00 to 5:30 PM</b><span>Awards</span></li><li><b>From 5:30 PM</b><span>Mixer and dinner</span></li></ul></section>
+<section class=sec><h2>The details</h2><dl class=card><div><dt>When</dt><dd>Saturday, January 23, 2027</dd></div><div><dt>Where</dt><dd>Common Ground, Rockwell, Makati</dd></div><div><dt>Prizes</dt><dd>₱350,000 for the top three teams: ₱200,000, ₱100,000 and ₱50,000</dd></div><div><dt>Teams</dt><dd>3 to 4 people</dd></div><div><dt>Cost</dt><dd>None. Transport will be reimbursed, and lunch and dinner will be provided.</dd></div><div><dt>Apply by</dt><dd>Applications close on January 10</dd></div></dl></section></div>
+<div class=note><b>No idea needed.</b> We can give you one of ours.</div>
+</div></main><footer class=ft><div class=in><div><div class=big>All you need is a pitch deck.</div><div class=small>An actual built MVP or demo is a plus, but not required.</div></div>
+<a href="https://venturestudio.foundryforgood.com/hackathon">Apply now</a></div></footer></div></body></html>
