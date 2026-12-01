@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Info sessions | Foundry for Good Social Good Hackathon</title>
-<meta name="description" content="Foundry for Good Social Good Hackathon info session: the video, the FAQ video, a read-it-instead page and PDF, and the live sessions on December 15 and January 11. Saturday, January 23, 2027, at Common Ground, Rockwell, Makati.">
+<meta name="description" content="Foundry for Good Social Good Hackathon info session: the video, the FAQ video, a read-it-instead page and PDF, and the live sessions on December 15 and January 8. Saturday, January 23, 2027, at Common Ground, Rockwell, Makati.">
 <link rel="icon" href="assets/ffg-mark-orange.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -442,11 +442,11 @@
 <!-- 3. Live info sessions. The dates are fixed in the markup. The LINK is a placeholder:
      the time is 6:00 PM Philippine time for both (Hugh, Nov 30); the join link is still to come, so each card says "Link to follow".
      Both come from CONFIG.SESSIONS in the script at the bottom.
-     Note: the January 11 session is the day after applications close (January 10), so its card is worded for applicants. -->
+     Note: the January 8 session is two days before applications close (January 10), so its card says so (Hugh moved it from Jan 11 on Dec 1). The card was worded for applicants. -->
 <section class="pm-there iq-live" id="live" aria-labelledby="iq-live-h">
   <div class="pm-wrap">
     <h2 id="iq-live-h">Live info <span class="pm-mark">sessions</span></h2>
-    <p class="pm-there-lead">December 15 · January 11 · 6:00 PM Philippine time</p>
+    <p class="pm-there-lead">December 15 · January 8 · 6:00 PM Philippine time</p>
 
     <ul class="iq-dates">
       <li>
@@ -462,14 +462,14 @@
         </div>
       </li>
       <li>
-        <div class="iq-datecard" data-session="jan11">
-          <div class="iq-cal" style="--r:2.5deg" aria-hidden="true"><span class="iq-cal-m">Jan</span><span class="iq-cal-d">11</span><span class="iq-cal-y">2027</span></div>
+        <div class="iq-datecard" data-session="jan08">
+          <div class="iq-cal" style="--r:2.5deg" aria-hidden="true"><span class="iq-cal-m">Jan</span><span class="iq-cal-d">8</span><span class="iq-cal-y">2027</span></div>
           <div class="iq-date-tx">
-            <p class="iq-date-day">Monday</p>
-            <h3>January 11, 2027</h3>
-            <p class="iq-date-for">For applicants. Applications close the day before, on January 10.</p>
+            <p class="iq-date-day">Friday</p>
+            <h3>January 8, 2027</h3>
+            <p class="iq-date-for">Two days before applications close on January 10.</p>
             <p class="iq-date-when"><span class="iq-time" data-time><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span data-time-text>6:00 PM Philippine time</span></span><span class="iq-linknote" data-linknote><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg>Link to follow</span></p>
-            <p class="iq-date-acts"><a class="iq-join" data-join href="#" target="_blank" rel="noopener" hidden>Join the session <span aria-hidden="true">&rarr;</span></a><a class="iq-asklink" href="#ask" data-pick="jan11">Ask a question <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg></a></p>
+            <p class="iq-date-acts"><a class="iq-join" data-join href="#" target="_blank" rel="noopener" hidden>Join the session <span aria-hidden="true">&rarr;</span></a><a class="iq-asklink" href="#ask" data-pick="jan08">Ask a question <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg></a></p>
           </div>
         </div>
       </li>
@@ -483,7 +483,7 @@
   <div class="pm-wrap iq-ask-in">
     <div class="iq-ask-head">
       <h2 id="iq-ask-h">Submit your questions</h2>
-      <p class="iq-ask-lead">We answer these in the live info sessions on December 15 and January 11.</p>
+      <p class="iq-ask-lead">We answer these in the live info sessions on December 15 and January 8.</p>
     </div>
 
     <div class="iq-formcard">
@@ -503,7 +503,7 @@
           <legend>Session</legend>
           <div class="iq-choices" id="q-session">
             <label><input type="radio" name="session" value="dec15" required><span>December 15</span></label>
-            <label><input type="radio" name="session" value="jan11"><span>January 11</span></label>
+            <label><input type="radio" name="session" value="jan08"><span>January 8</span></label>
             <label><input type="radio" name="session" value="either"><span>Either one</span></label>
           </div>
           <p class="iq-err" id="q-session-err" hidden>Pick a session.</p>
@@ -608,7 +608,7 @@ const CONFIG = {
   //         Paste the full join link (starting with https://) and the card shows a "Join the session" button instead.
   SESSIONS: {
     dec15: { time: "6:00 PM Philippine time", link: "" },   // Tuesday, December 15, 2026
-    jan11: { time: "6:00 PM Philippine time", link: "" }    // Monday, January 11, 2027 (the day after applications close on January 10)
+    jan08: { time: "6:00 PM Philippine time", link: "" }    // Friday, January 8, 2027 (two days before applications close on January 10)
   }
 };
 
@@ -652,7 +652,7 @@ document.querySelectorAll(".pm-play").forEach(btn => {
   const btnLabel = btn.innerHTML;
   const opened = Date.now();
   const connected = /^https:\/\/script\.google\.com\/.+\/exec$/.test(CONFIG.QUESTIONS_EXEC_URL);
-  const SESSION_NAMES = { dec15: "the December 15 session", jan11: "the January 11 session", either: "one of the two sessions" };
+  const SESSION_NAMES = { dec15: "the December 15 session", jan08: "the January 8 session", either: "one of the two sessions" };
 
   const el = id => document.getElementById(id);
   const picked = name => { const r = form.querySelector('input[name="' + name + '"]:checked'); return r ? r.value : ""; };
