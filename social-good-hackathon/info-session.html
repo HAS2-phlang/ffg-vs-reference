@@ -21,17 +21,40 @@
    rust #B5502D, flame #E8906B, gold #E3A73B, cream #F7F4EE. Fonts: Anton, Archivo, Inter, Kaushan Script.
    Rules named .pm-* and .ask5* are copied from media.html unchanged. Rules named .iq-* are new for this page.
    ============================================================================================================ */
-.nav-links a.is-new{position:relative}
+/* ===== NAV: option 1, "Info & media" menu (Hugh picked it Dec 1; designed by Fable 5.2) ===== */
+/* shared by all five options */
+.nav a:focus-visible,.nav button:focus-visible,.topbar a:focus-visible{outline:2px solid #E8906B;outline-offset:4px;border-radius:6px}
+.nav-links a[aria-current="page"]{color:var(--flame,#E8906B)}
 .new-tag{display:inline-block;margin-left:6px;padding:1px 7px;border-radius:999px;background:var(--flame,#E8906B);color:#10262F;font:700 10.5px/1.6 Inter,sans-serif;letter-spacing:.06em;text-transform:uppercase;vertical-align:2px}
-/* eight nav links and two New tags: a tighter gap so they fit the 1180px bar, and the menu button takes over below 1240px
-   (site.css switches at 1080px, which is too late for this many items) */
-@media(min-width:1240px){.nav-links{gap:16px;margin-left:12px}.nav-links a{font-size:14.5px}}
-@media(max-width:1239px){
-  .nav-links,.nav-inner>.nav-cta{display:none}
-  .menu-btn{display:block}
-  .mobile-menu.open{display:block;background:var(--navy);border-top:1px solid rgba(247,244,238,.12);padding:10px 0 22px}
-  .mobile-menu a{display:block;color:#fff;text-decoration:none;font-weight:500;padding:13px 0;border-bottom:1px solid rgba(247,244,238,.1)}
-}
+.new-dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:#E8906B;margin-left:7px;position:relative;top:-6px}
+.nav-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.mobile-menu .nav-cta{color:#fff}
+
+/* OPTION 1: the two pages live under one "Info & media" button. Seven items, one flame dot. */
+.nav-group{position:relative;display:flex;align-items:center;height:78px}
+.nav-group-btn{display:inline-flex;align-items:center;background:none;border:0;cursor:pointer;color:rgba(255,255,255,.88);font:500 15.5px/1 Inter,sans-serif;padding:8px 0;white-space:nowrap;transition:color .15s}
+.nav-group-btn:hover,.nav-group-btn.active,.nav-group.open .nav-group-btn{color:var(--flame)}
+.nav-group-btn .new-dot{top:-5px;margin-left:5px}
+.nav-chev{margin-left:8px;transition:transform .18s}
+.nav-group.open .nav-chev,.nav-group:hover .nav-chev{transform:rotate(180deg)}
+.nav-pop{display:none;position:absolute;top:calc(100% - 10px);right:-18px;width:330px;padding:8px;background:#F7F4EE;border:2px solid #0A1A21;border-radius:16px;box-shadow:6px 6px 0 #0A1A21;z-index:5}
+.nav-group.open .nav-pop,.nav-group:hover .nav-pop{display:block}
+.nav-links .nav-pop a{display:block;padding:12px 14px;border-radius:10px;color:#16323E;white-space:normal}
+.nav-links .nav-pop a b{display:block;font:700 16px/1.3 Archivo,sans-serif;color:#16323E}
+.nav-links .nav-pop a small{display:block;font:400 13.5px/1.4 Inter,sans-serif;color:#4C5A61;margin-top:2px}
+.nav-links .nav-pop a:hover,.nav-links .nav-pop a:focus-visible{background:#F2E0D6}
+.nav-links .nav-pop a.active b{color:#B5502D}
+.nav-links .nav-pop a:focus-visible{outline-color:#B5502D;outline-offset:-2px}
+@media (prefers-reduced-motion:reduce){.nav-chev{transition:none}}
+
+/* mobile menu: the two new pages on top as a pair of cards, then the six sections */
+.mm-label{font:700 11px/1 Inter,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#E8906B;margin:18px 0 8px}
+.mm-label:first-child{margin-top:10px}
+.mobile-menu a.mm-feature{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:13px 16px;margin-bottom:8px;border:1px solid rgba(247,244,238,.2);border-radius:14px;background:#10262F}
+.mobile-menu a.mm-feature b{display:block;font:600 16px/1.3 Archivo,sans-serif;color:#fff}
+.mobile-menu a.mm-feature small{display:block;font:400 13px/1.4 Inter,sans-serif;color:rgba(247,244,238,.7);margin-top:2px}
+.mobile-menu a.mm-feature.active{border-color:#E8906B}
+.mobile-menu a.mm-feature.active b{color:#E8906B}
 
 /* ---------- copied from media.html ---------- */
 :root{--pm-gold:#E3A73B;--pm-ink:#0A1A21;--pm-cream:#F7F4EE;--pm-deep:#10262F;--pm-rust:#B5502D}
@@ -313,18 +336,6 @@
     </div>
   </div>
 </div>
-<!-- ============================================================================================================
-     NAV NOTE FOR THE OTHER PAGES (index.html, media.html, apply.html): they were NOT edited for this page.
-     When this page goes live, each of them needs the same new item, added the way "Promotional media" was:
-       desktop nav:  <a class="is-new" href="info-session.html">Info session<span class="new-tag">New</span></a>   (after "Promotional media")
-       mobile menu:  <a href="info-session.html">Info session <span class="new-tag">New</span></a>                 (after "Promotional media")
-       footer nav:   <a href="info-session.html">Info session</a>           (after "Promotional media")
-     Each of the three carries the same "New" tag that "Promotional media" has: <span class="new-tag">New</span>
-     in the desktop nav and the mobile menu (not in the footer). Hugh, Nov 30: BOTH items show the tag on every page.
-     On this page "Info session" also carries class="is-new active" and aria-current="page".
-     In Lovable the link is /hackathon/info-session. The port prompt covers this:
-     "LOVABLE PROMPT - info session page Nov 30 v1.md".
-     ============================================================================================================ -->
 <header class="nav">
   <div class="wrap nav-inner">
     <a class="brand" href="index.html" aria-label="Foundry for Good Social Good Hackathon home">
@@ -339,22 +350,29 @@
       <a href="index.html#who">Teams</a>
       <a href="index.html#day">Schedule</a>
       <a href="index.html#faq">FAQ</a>
-      <a class="is-new" href="media.html">Promotional media<span class="new-tag">New</span></a>
-      <a class="is-new active" href="info-session.html" aria-current="page">Info session<span class="new-tag">New</span></a>
+      <div class="nav-group">
+        <button class="nav-group-btn active" type="button" aria-expanded="false" aria-controls="nav-pop">Info &amp; media<span class="new-dot" aria-hidden="true"></span><span class="nav-sr"> (new)</span><svg class="nav-chev" viewBox="0 0 12 8" width="11" height="8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 1.5l5 5 5-5"/></svg></button>
+        <div class="nav-pop" id="nav-pop">
+          <a class="active" href="info-session.html" aria-current="page"><b>Info sessions<span class="new-tag">New</span></b><small>Watch the video, or join live Dec 15 or Jan 8</small></a>
+          <a href="media.html"><b>Promotional media</b><small>The promo video, the venue and directions</small></a>
+        </div>
+      </div>
     </nav>
     <a class="nav-cta" href="apply.html">Apply <span aria-hidden="true">&rarr;</span></a>
-    <button class="menu-btn" aria-label="Open menu" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    <button class="menu-btn" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
   </div>
-  <div class="mobile-menu"><div class="wrap">
-    <a href="index.html#about">Overview</a>
-    <a href="index.html#prizes">Prizes</a>
-    <a href="index.html#ideas">Ideas</a>
-    <a href="index.html#who">Teams</a>
-    <a href="index.html#day">Schedule</a>
-    <a href="index.html#faq">FAQ</a>
-    <a href="media.html">Promotional media <span class="new-tag">New</span></a>
-    <a href="info-session.html">Info session <span class="new-tag">New</span></a>
-    <a href="apply.html">Apply</a>
+  <div class="mobile-menu" id="mobile-menu"><div class="wrap">
+    <p class="mm-label">New</p>
+    <a class="mm-feature active" href="info-session.html" aria-current="page"><span><b>Info sessions</b><small>Watch the video, or join live Dec 15 or Jan 8</small></span><span aria-hidden="true">&rarr;</span></a>
+    <a class="mm-feature" href="media.html"><span><b>Promotional media</b><small>The promo video, the venue and directions</small></span><span aria-hidden="true">&rarr;</span></a>
+    <p class="mm-label">The hackathon</p>
+      <a href="index.html#about">Overview</a>
+      <a href="index.html#prizes">Prizes</a>
+      <a href="index.html#ideas">Ideas</a>
+      <a href="index.html#who">Teams</a>
+      <a href="index.html#day">Schedule</a>
+      <a href="index.html#faq">FAQ</a>
+    <a class="nav-cta" href="apply.html">Apply <span aria-hidden="true">&rarr;</span></a>
   </div></div>
 </header>
 
@@ -760,6 +778,19 @@ document.querySelectorAll(".pm-play").forEach(btn => {
     if ("onscrollend" in window) window.addEventListener("scrollend", focusName, { once: true });
     setTimeout(focusName, 1200);
   });
+})();
+</script>
+<script>
+// Option 1: "Info & media" opens on click, Enter or Space; Escape, a click outside or tabbing away closes it.
+(function () {
+  var group = document.querySelector(".nav-group");
+  if (!group) return;
+  var btn = group.querySelector(".nav-group-btn");
+  function set(open) { group.classList.toggle("open", open); btn.setAttribute("aria-expanded", open ? "true" : "false"); }
+  btn.addEventListener("click", function () { set(!group.classList.contains("open")); });
+  group.addEventListener("keydown", function (e) { if (e.key === "Escape") { set(false); btn.focus(); } });
+  group.addEventListener("focusout", function (e) { if (!group.contains(e.relatedTarget)) set(false); });
+  document.addEventListener("click", function (e) { if (!group.contains(e.target)) set(false); });
 })();
 </script>
 </body>
