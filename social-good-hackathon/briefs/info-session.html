@@ -1,0 +1,422 @@
+<!doctype html><html lang=en><head><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1">
+<title>Offline info session | Social Good Hackathon</title><link rel=preconnect href=https://fonts.googleapis.com><link rel=preconnect href=https://fonts.gstatic.com crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;800&family=Inter:wght@400;500;600;700;800&family=Lora:ital,wght@1,600&display=swap" rel=stylesheet>
+<style>
+@page{size:A4;margin:0}
+:root{--ink:#16323E;--deep:#10262F;--paper:#F7F4EE;--rust:#B5502D;--flame:#E8906B;--line:rgba(22,50,62,.12);
+--card:0 6px 18px rgba(22,50,62,.07);--wrap:1120px;--gut:40px;--gap:48px;--lab:14px;--col:48px}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--paper)}
+body{font:17px/1.6 Inter,"Segoe UI",Arial,sans-serif;color:var(--ink);-webkit-font-smoothing:antialiased;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+a:focus-visible,button:focus-visible{outline:2px solid var(--flame);outline-offset:3px}
+.sheet{min-height:100vh;display:flex;flex-direction:column;background:var(--paper)}
+.in{width:100%;max-width:calc(var(--wrap) + 2*var(--gut));margin:0 auto;padding-left:var(--gut);padding-right:var(--gut)}
+
+/* header band */
+.hd{flex:none;background:var(--deep);color:var(--paper);position:relative;overflow:hidden}
+.hd .mark{position:absolute;right:-90px;top:-110px;width:460px;opacity:.07;filter:brightness(0) invert(1);pointer-events:none}
+.hd .in{position:relative;display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"top top" "txt art";column-gap:64px;row-gap:40px;align-items:center;padding-top:24px;padding-bottom:56px}
+.top{grid-area:top;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:14px 20px}
+.logo{height:34px;display:block}
+.bar{display:flex;flex-wrap:wrap;gap:8px}
+.bar a,.bar button{font:600 14px/1 Inter,sans-serif;border-radius:999px;padding:10px 16px;border:1.5px solid rgba(247,244,238,.3);background:transparent;color:var(--paper);cursor:pointer;text-decoration:none}
+.bar a:hover,.bar button:hover{border-color:var(--paper)}
+.bar .p{background:var(--flame);border-color:var(--flame);color:var(--deep)}
+.txt{grid-area:txt;min-width:0}
+.eb{font:700 12px/1.4 Inter,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:var(--flame)}
+.hd h1{font:800 clamp(32px,4.2vw,56px)/1.06 Archivo,sans-serif;letter-spacing:-.028em;margin:14px 0 0;max-width:19ch;text-wrap:balance}
+.hd h1 em,.q em,.lead em{font-family:Lora,Georgia,serif;font-style:italic;font-weight:600;letter-spacing:-.01em}
+.hd h1 em{color:var(--flame)}
+.sub{color:rgba(247,244,238,.8);margin-top:18px;font-size:18px;line-height:1.5;max-width:52ch;text-wrap:balance}
+.art{grid-area:art;display:block;width:248px;border-radius:16px;border:3px solid rgba(247,244,238,.92);box-shadow:0 22px 44px rgba(0,0,0,.4);transform:rotate(2deg)}
+.art.wide{width:400px;aspect-ratio:16/9;object-fit:cover}
+
+/* body: one flex column, every section separated by the same --gap */
+.bd{flex:1 0 auto;display:flex}
+.bd .in{display:flex;flex-direction:column;gap:var(--gap);padding-top:var(--gap);padding-bottom:var(--gap)}
+.row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:var(--col);row-gap:var(--gap)}
+.sec{display:flex;flex-direction:column;min-width:0}
+h2{font:700 12px/1.2 Inter,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:var(--rust);margin:0 0 var(--lab)}
+.q{font:800 clamp(24px,2.3vw,30px)/1.18 Archivo,sans-serif;letter-spacing:-.02em;margin:0 0 12px;text-wrap:balance}
+.q em{color:var(--rust)}
+.lead{margin:0;max-width:62ch;text-wrap:pretty}
+.lead.big{font-size:1.16em;line-height:1.5}
+
+/* step cards: number and title on one line, equal widths */
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.step{display:flex;align-items:center;gap:14px;background:#fff;border-radius:14px;padding:14px 18px;box-shadow:var(--card)}
+.step b{flex:none;display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--flame);color:var(--deep);font:800 15px/1 Archivo,sans-serif}
+.step span{font:700 17px/1.25 Archivo,sans-serif}
+
+/* schedule + details: two matching cards, same top and bottom edge; the label column never wraps */
+.card{flex:1;margin:0;padding:8px 22px;list-style:none;background:#fff;border-radius:16px;box-shadow:var(--card);display:grid;grid-template-columns:max-content minmax(0,1fr);column-gap:22px;font-size:15px;line-height:1.45}
+.card>*{grid-column:1/-1;display:grid;grid-template-columns:subgrid;align-items:baseline;align-content:center;padding:11px 0;border-top:1px solid var(--line)}
+.card>*:first-child{border-top:0}
+.card b{font-weight:700;white-space:nowrap;font-variant-numeric:tabular-nums}
+.card dt{font:700 11px/1.45 Inter,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--rust);white-space:nowrap}
+.card dd{margin:0}
+.card span,.card dd{text-wrap:balance}
+
+.note{background:var(--ink);color:var(--paper);border-radius:14px;padding:16px 22px;font-size:16px;line-height:1.45;text-wrap:pretty}
+.note b{color:var(--flame)}
+.ideas{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(var(--rows),auto);grid-auto-flow:column;column-gap:var(--col);border-bottom:1px solid var(--line)}
+.ideas li{position:relative;padding:10px 0 10px 22px;border-top:1px solid var(--line);line-height:1.45}
+.ideas li::before{content:"";position:absolute;left:2px;top:calc(10px + .52em);width:7px;height:7px;border-radius:50%;background:var(--flame)}
+
+/* footer band */
+.ft{flex:none;background:var(--rust);color:#fff}
+.ft .in{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:18px 28px;padding-top:28px;padding-bottom:28px}
+.ft .big{font:800 24px/1.2 Archivo,sans-serif}
+.ft .small{font-size:15px;line-height:1.45;opacity:.92;margin-top:4px}
+.ft a{color:#fff;font-weight:700;text-decoration:none;border:2px solid #fff;border-radius:999px;padding:11px 22px;white-space:nowrap;font-size:15px;line-height:1}
+.ft a:hover{background:#fff;color:var(--rust)}
+
+@media screen and (max-width:980px){
+:root{--col:28px}
+.hd .in{column-gap:40px}
+.art{width:210px}.art.wide{width:300px}
+.card{padding:6px 18px;column-gap:16px;font-size:14.5px}
+}
+@media screen and (max-width:760px){
+:root{--gut:20px;--gap:36px;--lab:12px}
+body{font-size:16px}
+.hd .mark{width:300px;right:-80px;top:-70px}
+.hd .in{grid-template-columns:minmax(0,1fr);grid-template-areas:"top" "txt" "art";row-gap:28px;padding-top:20px;padding-bottom:44px}
+.logo{height:30px}
+.bar a,.bar button{font-size:13px;padding:9px 13px}
+.sub{font-size:16px;margin-top:14px}
+.art{width:min(58%,230px);margin-left:4px}.art.wide{width:min(100%,360px);margin-left:0}
+.row,.steps{grid-template-columns:minmax(0,1fr)}
+.steps{gap:10px}
+.step{padding:12px 16px}.step span{font-size:16px}
+.card{padding:6px 16px;column-gap:14px;font-size:14px}
+.card>*{padding:10px 0}
+.card dt{font-size:10.5px;letter-spacing:.12em}
+.ideas{grid-template-columns:minmax(0,1fr);grid-template-rows:none;grid-auto-flow:row}
+.ft .big{font-size:21px}
+}
+
+/* print: one full-bleed A4 page. Gaps stay fixed; the two cards take up whatever height is left. */
+@media print{
+:root{--gut:40px;--gap:30px;--lab:11px;--col:28px}
+html,body{width:210mm;height:297mm;overflow:hidden}
+body{font-size:14.5px;line-height:1.5}
+.noprint{display:none!important}
+.sheet{width:210mm;height:297mm;min-height:0;overflow:hidden}
+.in{max-width:none}
+.hd .mark{width:340px;right:-70px;top:-84px}
+.hd .in{grid-template-areas:"top art" "txt art";grid-template-rows:auto 1fr;column-gap:36px;row-gap:18px;padding-top:26px;padding-bottom:30px}
+.logo{height:28px}
+.eb{font-size:10px}
+.hd h1{font-size:34px;margin-top:10px;max-width:20ch}
+.sub{font-size:14px;margin-top:12px}
+.art{width:168px;border-radius:13px;border-width:2.5px;box-shadow:0 12px 26px rgba(0,0,0,.38)}
+.art.wide{width:270px}
+h2{font-size:10.5px}
+.q{font-size:23px;margin-bottom:9px}
+.lead.big{font-size:1.12em}
+.steps{gap:12px}
+.step{padding:13px 16px;gap:12px;border-radius:13px}
+.step b{width:28px;height:28px;font-size:13.5px}
+.step span{font-size:15px}
+.two{flex:1}
+.card{padding:6px 18px;column-gap:16px;font-size:12.5px;line-height:1.42;border-radius:14px}
+.card>*{padding:6px 0}
+.card dt{font-size:9.5px;line-height:1.42}
+.note{font-size:14px;padding:13px 20px;border-radius:13px}
+.ideas{font-size:13px}.ideas li{padding:5px 0 5px 18px}.ideas li::before{top:calc(5px + .52em);width:6px;height:6px}
+.ft .in{flex-wrap:nowrap;padding-top:20px;padding-bottom:20px}
+.ft .big{font-size:21px}
+.ft .small{font-size:13px;margin-top:2px}
+.ft a{font-size:13.5px;padding:10px 20px}
+}
+
+/* ---- session briefs (info session, FAQ) ---- */
+.pg{display:contents}
+.rh{display:none}
+.bd{flex:none}
+.pg:last-child .bd{flex:1 0 auto}
+.pg+.pg .bd .in{padding-top:0}
+.pg.tight .bd .in{margin-top:calc(14px - var(--gap))}
+.step span{min-width:0;overflow-wrap:anywhere}
+.tiles+.steps{margin-top:14px}
+.a p+.ideas{margin-top:14px}.a .ideas+p{margin-top:14px}
+.a p+.tiles{margin-top:12px}
+.lead a,.a a,.tile a{overflow-wrap:anywhere}
+.flat .in>.go{margin-top:22px}
+.lead+.lead{margin-top:12px}
+.lead a,.a a,.go a{color:var(--rust);font-weight:600;text-underline-offset:3px}
+.txt .sub b{color:var(--paper);font-weight:600}
+a.art{padding:0;overflow:hidden;line-height:0}
+/* part heading: the brief follows the video in 3 parts */
+.ch{display:flex;align-items:baseline;gap:18px;border-top:2px solid var(--ink);padding-top:20px}
+.ch b{flex:none;font:700 12px/1.2 Inter,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:var(--rust)}
+.ch span{font:800 clamp(26px,2.8vw,36px)/1.1 Archivo,sans-serif;letter-spacing:-.025em}
+/* links row */
+.go{display:flex;flex-wrap:wrap;gap:8px 10px;margin-top:18px}
+.go a{font:600 14px/1.2 Inter,sans-serif;border-radius:999px;padding:9px 16px;border:1.5px solid rgba(22,50,62,.28);color:var(--ink);text-decoration:none}
+.go a:hover{border-color:var(--ink)}
+.go a.p{background:var(--rust);border-color:var(--rust);color:#fff}
+.go a i{font-style:normal;font-weight:500;opacity:.7}
+/* tiles: stats, prizes, roles, backgrounds */
+.tiles{display:grid;grid-template-columns:repeat(var(--n,4),minmax(0,1fr));gap:14px}
+.tile{background:#fff;border-radius:14px;padding:16px 18px;box-shadow:var(--card);min-width:0}
+.tile .num{display:block;font:800 34px/1 Archivo,Inter,sans-serif;letter-spacing:-.025em;color:var(--rust);margin-bottom:8px;font-variant-numeric:tabular-nums}
+.tile .tag{display:block;font:700 11px/1.3 Inter,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--rust);margin-bottom:8px}
+.tile b{display:block;font:700 17px/1.25 Archivo,sans-serif;margin-bottom:5px}
+.tile span{display:block;font-size:14.5px;line-height:1.45;text-wrap:pretty;overflow-wrap:anywhere}
+.a .tiles{gap:10px}.a .tile{padding:14px 14px}.a .tile .num{font-size:clamp(20px,2.1vw,28px);margin-bottom:0}
+.tiles+.lead,.steps+.lead,.lead+.tiles,.lead+.steps,.q+.tiles,.lead+.card,.ppl+.sl,.lead+.sl,.lead+.ideas,.tiles+.tiles,.lead+.qas{margin-top:18px}
+.sec>.card{flex:none}
+/* people */
+.sl{font:700 11px/1.3 Inter,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:rgba(22,50,62,.62);margin:0 0 10px}
+.ppl{display:grid;grid-template-columns:repeat(var(--n,4),minmax(0,1fr));gap:12px}
+.per{display:grid;grid-template-columns:auto minmax(0,1fr);grid-template-rows:1fr auto;align-items:center;column-gap:12px;background:#fff;border-radius:14px;padding:11px 14px;box-shadow:var(--card);min-width:0;--lh:18px}
+.per>img{width:50px;height:50px;border-radius:50%;object-fit:cover;object-position:50% 18%;background:var(--flame)}
+.per b{display:block;font:700 15.5px/1.2 Archivo,sans-serif}
+.per span{display:block;font-size:13px;line-height:1.35;color:rgba(22,50,62,.78);margin-top:2px}
+.ppl.lg .per{padding:14px 16px;column-gap:14px;--lh:21px}
+.ppl.lg .per>img{width:64px;height:64px}
+.ppl.lg .per b{font-size:17px}
+/* company logos: on people cards (FFG plus their company) and in the portfolio strip */
+.lgs{grid-column:1/-1;display:flex;align-items:center;gap:16px;margin-top:10px;padding-top:10px;border-top:1px solid var(--line);height:calc(var(--lh)*1.3 + 11px)}
+.lgs img,.logos img{display:block;height:calc(var(--lh)*var(--k,1));width:auto;max-width:100%;min-width:0;object-fit:contain;object-position:left center}
+.logos{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:18px 30px;background:#fff;border-radius:16px;box-shadow:var(--card);padding:24px 30px;--lh:28px}
+.logos img{object-position:center;flex:none}
+/* photos: rounded frames from the site's own pictures, with an optional label chip */
+figure{margin:0}
+.fig{position:relative;border-radius:16px;overflow:hidden;box-shadow:var(--card);background:#E6DFD3;min-width:0}
+.fig>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.chip{position:absolute;left:12px;bottom:12px;background:#fff;color:var(--ink);font:700 12.5px/1 Inter,sans-serif;padding:8px 11px;border-radius:8px;box-shadow:0 2px 10px rgba(16,38,47,.22)}
+.stk{pointer-events:none;filter:drop-shadow(0 6px 10px rgba(16,38,47,.16))}
+.who{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:20px}
+.who .fig{aspect-ratio:16/10}
+.who .tiles{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:1fr}
+.who .tile{display:flex;flex-direction:column;justify-content:center}
+.who+.sl{margin-top:24px}
+.tiles.pic .tile{padding:0;overflow:hidden;display:flex;flex-direction:column}
+.tiles.pic .tile>img{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;background:#E6DFD3}
+.tiles.pic .tx{padding:14px 18px 16px}
+.tiles.pic.side .tile{display:grid;grid-template-columns:42% minmax(0,1fr)}
+.tiles.pic.side .tile>img{height:100%;min-height:160px;aspect-ratio:auto}
+.tiles.pic.side .tx{align-self:center;padding:16px 20px}
+.hstk{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;column-gap:24px}
+.stk.lock{width:150px;transform:rotate(-4deg);margin:-8px 6px -10px 0}
+.venue{position:relative;display:grid;grid-template-columns:2fr 1fr 1fr;grid-template-rows:repeat(2,190px);gap:12px}
+.venue .v1{grid-row:1/3}
+.venue .cg{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;background:#fff;padding:16px}
+.venue .cg>img{position:static;width:72%;height:auto}
+.venue .cg span{font-size:12px;line-height:1.3;color:rgba(22,50,62,.66);text-align:center}
+.stk.heart{position:absolute;width:96px;right:-24px;top:-50px;transform:rotate(9deg)}
+.prz{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:var(--col)}
+.prz .fig{min-height:300px}
+.prz>div{display:flex;flex-direction:column;justify-content:center}
+.tiles.stack{grid-template-columns:minmax(0,1fr);gap:10px}
+.tiles.stack .tile{display:flex;align-items:baseline;justify-content:space-between;gap:12px}
+.tiles.stack .tile .tag,.tiles.stack .tile .num{margin:0}
+.apl{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:var(--col)}
+.apl .steps{grid-template-columns:minmax(0,1fr);gap:10px}
+.apl .fig{min-height:320px}
+/* idea cards: the site's idea image on top, the number on its edge */
+.idg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.idea{background:#fff;border-radius:16px;padding:0 0 18px;box-shadow:var(--card);overflow:hidden;display:flex;flex-direction:column}
+.idea .ph{position:relative;aspect-ratio:2/1;background:#E6DFD3}
+.idea .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.idea .ph b{position:absolute;left:18px;bottom:-17px;display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:var(--flame);color:var(--deep);font:800 15px/1 Archivo,sans-serif;font-variant-numeric:tabular-nums;box-shadow:0 0 0 3px #fff}
+.idea h3{font:700 18px/1.25 Archivo,sans-serif;margin:28px 20px 0;text-wrap:balance}
+.idea dl{margin:8px 20px 0;font-size:14.5px;line-height:1.45}
+.idea dt{font:700 10.5px/1.4 Inter,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--rust);margin-top:9px}
+.idea dd{margin:1px 0 0;text-wrap:pretty}
+.idea .more{align-self:flex-start;margin:12px 20px 0;font-size:13px;font-weight:600;color:var(--rust);text-underline-offset:3px}
+.idg+.idg,.idg+.note{margin-top:calc(14px - var(--gap))}
+/* question and answer rows */
+.qas{display:flex;flex-direction:column;border-bottom:1px solid var(--line)}
+/* FAQ page: group labels and questions are direct children, so print can break between any 2 questions */
+.flat .bd .in{gap:0;padding-top:0;padding-bottom:0}
+.flat .pg:last-child .bd .in{padding-bottom:var(--gap)}
+.flat .in>h2{margin:var(--gap) 0 var(--lab)}
+.flat .in>h2+.qa{border-top:0;padding-top:0}
+.a .ideas{margin-top:14px;font-size:.94em}
+.qa{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);column-gap:var(--col);padding:22px 0;border-top:1px solid var(--line);align-items:start}
+.qa h3{font:800 22px/1.2 Archivo,sans-serif;letter-spacing:-.018em;margin:0;text-wrap:balance}
+.a p{margin:0;max-width:60ch;text-wrap:pretty}
+.a p+p,.a p+.card,.a .card+p{margin-top:12px}
+.a .yn{font:800 1.06em/1.3 Archivo,sans-serif;color:var(--rust)}
+.a .card{flex:none}
+.qas.sm .qa{grid-template-columns:minmax(0,1fr);row-gap:6px;padding:14px 0}
+.qas.sm .qa h3{font-size:17px;font-weight:700;letter-spacing:-.01em}
+
+@media screen and (max-width:980px){
+.tile{padding:14px 15px}.tile .num{font-size:28px}
+.ppl{gap:10px}.per{padding:10px 12px;column-gap:10px}.per>img{width:44px;height:44px}
+.logos{gap:16px 18px;padding:20px 22px;--lh:21px}
+.qa h3{font-size:20px}
+}
+@media screen and (max-width:900px){
+.ppl{grid-template-columns:repeat(2,minmax(0,1fr))}
+.ppl.lg{grid-template-columns:repeat(3,minmax(0,1fr))}
+.tiles.t4{grid-template-columns:repeat(2,minmax(0,1fr))}
+.logos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));justify-items:center}
+}
+@media screen and (max-width:760px){
+.ch{flex-direction:column;gap:8px;padding-top:18px}
+.tiles,.tiles.t4{grid-template-columns:minmax(0,1fr);gap:10px}
+.tiles.st,.who .tiles{grid-template-columns:repeat(2,minmax(0,1fr))}
+.tiles.pic.t4{grid-template-columns:repeat(2,minmax(0,1fr))}
+.tiles.pic.t4 .tx{padding:12px 13px 14px}
+.tiles.pic.t4 .tile b{font-size:15.5px}.tiles.pic.t4 .tile span{font-size:13.5px}
+.tiles.pic.side .tile{grid-template-columns:minmax(0,1fr)}
+.tiles.pic.side .tile>img{height:auto;min-height:0;aspect-ratio:2/1}
+.tiles.pic.side .tx{padding:14px 16px 16px}
+.tile .num{font-size:28px}
+.who{grid-template-columns:minmax(0,1fr);gap:10px}
+.who .tile{min-height:96px}
+.logos{grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 18px;padding:22px 18px;--lh:22px}
+.ppl,.ppl.lg{grid-template-columns:minmax(0,1fr);gap:8px}
+.ppl.lg .per>img{width:52px;height:52px}
+.ppl.lg .per{--lh:19px}
+.stk.lock{width:96px;margin:0}
+.hstk{column-gap:12px}
+.venue{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:210px 120px 120px;gap:8px}
+.venue .v1{grid-column:1/-1;grid-row:auto}
+.venue .cg{padding:10px;gap:8px}.venue .cg span{font-size:11px}
+.stk.heart{width:58px;right:-4px;top:-6px}
+.chip{left:8px;bottom:8px;font-size:11.5px;padding:6px 9px}
+.prz,.apl{grid-template-columns:minmax(0,1fr);gap:14px}
+.prz .fig{min-height:0;aspect-ratio:16/10}
+.apl .fig{min-height:0;aspect-ratio:4/3}
+.idg{grid-template-columns:minmax(0,1fr);gap:10px}
+.idea{padding:0 0 16px}
+.idea h3,.idea dl,.idea .more{margin-left:16px;margin-right:16px}
+.idea .ph b{left:14px}
+.idea h3{font-size:17px}
+.qa{grid-template-columns:minmax(0,1fr);row-gap:8px;padding:18px 0}
+.qa h3{font-size:19px}
+.a .ideas{grid-template-columns:minmax(0,1fr)!important;grid-template-rows:none!important;grid-auto-flow:row}
+.go a{font-size:13px;padding:9px 13px}
+}
+
+/* print: several full-bleed A4 pages; each .pg is one sheet, filled by the builder with whole sections */
+@media print{
+html,body{height:auto;overflow:visible}
+.sheet{height:auto;min-height:0;overflow:visible;display:block}
+.pg{display:flex;flex-direction:column;width:210mm;height:297mm;overflow:hidden;break-after:page;break-inside:avoid;background:var(--paper)}
+.pg:last-child{break-after:auto}
+.measure .pg{height:auto;overflow:visible}
+.pg.tight .bd .in{margin-top:0}
+.tiles+.steps{margin-top:10px}
+.flat .in>.go{margin-top:16px}
+.bd,.pg:last-child .bd{flex:1 0 auto}
+.pg+.pg .bd .in{padding-top:var(--gap)}
+.rh{display:flex;justify-content:space-between;align-items:center;flex:none;margin:0 var(--gut);padding:22px 0 10px;border-bottom:1px solid var(--line);font:700 9px/1.2 Inter,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:var(--rust)}
+.rh span+span{color:rgba(22,50,62,.6)}
+.rh+.bd .in{padding-top:calc(var(--gap) - 6px)}
+.ch{padding-top:14px;gap:14px}.ch b{font-size:10px}.ch span{font-size:25px}
+.go{margin-top:12px;gap:6px 8px}.go a{font-size:11.5px;padding:8px 12px}
+.tiles{gap:10px}
+.tile{padding:12px 14px;border-radius:13px}
+.tile .num{font-size:25px;margin-bottom:6px}
+.tile .tag{font-size:9.5px;margin-bottom:6px}
+.tile b{font-size:14px;margin-bottom:4px}
+.tile span{font-size:12px;line-height:1.42}
+.tiles+.lead,.steps+.lead,.lead+.tiles,.lead+.steps,.q+.tiles,.lead+.card,.ppl+.sl,.lead+.sl,.lead+.ideas,.tiles+.tiles,.lead+.qas{margin-top:13px}
+.lead+.lead{margin-top:8px}
+.sl{font-size:9.5px;margin-bottom:8px}
+.ppl{gap:9px}
+.per{padding:8px 10px;column-gap:9px;border-radius:12px;--lh:14px}
+.per>img{width:36px;height:36px}
+.per b{font-size:12.5px}.per span{font-size:10.5px}
+.ppl.lg .per{padding:10px 12px;column-gap:11px;--lh:15px}.ppl.lg .per>img{width:46px;height:46px}.ppl.lg .per b{font-size:14px}
+.lgs{gap:11px;margin-top:6px;padding-top:6px;height:calc(var(--lh)*1.3 + 6px)}
+.logos{gap:12px 12px;padding:14px 20px;border-radius:14px;--lh:19px}
+.who{gap:10px;margin-top:13px}
+.who+.sl{margin-top:14px}
+.fig{border-radius:13px}
+.chip{left:8px;bottom:8px;font-size:9.5px;padding:5px 7px;border-radius:6px}
+.tiles.pic .tx{padding:9px 12px 11px}
+.tiles.pic.t4 .tile>img{aspect-ratio:2/1}
+.tiles.pic.side .tile{grid-template-columns:30% minmax(0,1fr)}
+.tiles.pic.side .tile>img{min-height:88px}
+.tiles.pic.side .tx{padding:9px 13px}
+.stk.lock{width:74px;margin:-6px 4px -4px 0}
+.venue{grid-template-rows:repeat(2,112px);gap:8px}
+.venue .cg{gap:8px;padding:10px}.venue .cg span{font-size:9.5px}
+.stk.heart{width:62px;right:-14px;top:-34px}
+.prz .fig{min-height:0}
+.tiles.stack{gap:8px}
+.apl .fig{min-height:0}
+.apl .steps{gap:8px}
+.apl .steps+.lead{margin-top:12px}
+/* ideas in print: one idea per line, picture | name | problem | what you could build */
+.idg{grid-template-columns:minmax(0,1fr);gap:8px}
+.idg+.idg,.idg+.note{margin-top:calc(8px - var(--gap))}
+.idea{display:grid;grid-template-columns:96px 170px minmax(0,1fr);padding:0 14px 0 0;border-radius:13px;column-gap:14px;align-items:start}
+.idea .ph{grid-column:1;grid-row:1;align-self:stretch;aspect-ratio:auto;min-height:66px}
+.idea .ph b{left:6px;top:6px;bottom:auto;width:23px;height:23px;font-size:11px;box-shadow:0 0 0 2px #fff}
+.idea h3{grid-column:2;grid-row:1;font-size:13px;line-height:1.3;margin:9px 0}
+.idea dl{grid-column:3;grid-row:1;margin:0;padding:2px 0 8px;font-size:11.5px;line-height:1.4;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:auto auto;grid-auto-flow:column;column-gap:16px}
+.idea dt{font-size:8.5px;margin-top:5px}
+.idea .more{display:none}
+.a .tiles{gap:8px}.a .tile{padding:10px 11px}.a .tile .num{font-size:18px}
+.flat .bd .in{padding-top:var(--gap);padding-bottom:var(--gap)}
+.flat .rh+.bd .in{padding-top:calc(var(--gap) - 6px)}
+.flat .in>h2:first-child{margin-top:0}
+.flat .in>.qa:first-child{border-top:0;padding-top:0}
+.a .ideas{grid-template-columns:minmax(0,1fr)!important;grid-template-rows:none!important;grid-auto-flow:row;margin-top:9px}
+.qa{padding:11px 0;column-gap:var(--col)}
+.qa h3{font-size:17px}
+.a p+p,.a p+.card,.a .card+p{margin-top:8px}
+.qas.sm .qa{padding:9px 0;row-gap:4px}.qas.sm .qa h3{font-size:14px}
+}
+@media print{.pg:nth-child(1){--gap:37px}.pg:nth-child(2){--gap:35px}.pg:nth-child(3){--gap:42px}.pg:nth-child(4){--gap:42px}.pg:nth-child(5){--gap:33px}.pg:nth-child(6){--gap:42px}.pg:nth-child(7){--gap:42px}}
+</style></head><body>
+<div class=sheet><div class=pg><header class=hd><img class=mark src="/assets/hackathon/ffg-mark-orange.svg" alt=""><div class=in>
+<div class=top><img class=logo src="/assets/hackathon/ffg-logo-allwhite.png" alt="Foundry for Good">
+<nav class="bar noprint"><a href="/hackathon/info-session">Back to videos</a><a href="info-session.pdf" download>Download PDF</a><button class=p onclick="print()">Print</button></nav></div>
+<div class=txt><div class=eb>Social Good Hackathon · Offline info session</div><h1>Offline info session</h1><div class=sub>Saturday, January 23, 2027 · Common Ground, Rockwell, Makati · Applications close January 10</div></div>
+<img class="art wide" src="img/info-session-title.jpg" alt="Opening slide of the Social Good Hackathon offline info session video"></div></header><main class=bd><div class=in>
+<div class=row><section class=sec><h2>The short version</h2><p class=q>One day, free to join, <em>₱350,000 in prizes.</em></p>
+<p class=lead>The Social Good Hackathon is on Saturday, January 23, 2027, at Common Ground, Rockwell, Makati. Applications close on January 10.</p>
+<div class=go><a class=p href="https://venturestudio.foundryforgood.com/hackathon">Apply now</a><a href="https://venturestudio.foundryforgood.com/assets/hackathon/info-session.mp4">Watch the video, about 20 min</a><a href="faq.html">Read the FAQ</a></div></section><section class=sec><h2>The details</h2><dl class=card><div><dt>When</dt><dd>Saturday, January 23, 2027</dd></div><div><dt>Where</dt><dd>Common Ground, Rockwell, Makati, 21st floor</dd></div><div><dt>Prizes</dt><dd>₱350,000 for the top 3 teams: ₱200,000, ₱100,000 and ₱50,000</dd></div><div><dt>Teams</dt><dd>3 to 4 people. Apply on your own or as a team.</dd></div><div><dt>Cost</dt><dd>Free. Transport, lunch and dinner are provided.</dd></div><div><dt>Apply by</dt><dd>Applications close on January 10</dd></div></dl></section></div>
+<div class=ch id=who-we-are><b>Part 1 of 3</b><span>Who we are</span></div>
+<section class=sec><h2>Foundry for Good</h2><p class="lead big">Foundry for Good is a venture studio. We incubate proven ideas and scale category-leading products and services in the nonprofit, education, government and social impact space.</p><div class=who><figure class="fig"><img src="img/site/ffg-team.jpg" alt="The Foundry for Good team outdoors, about a hundred people in white shirts" style="object-position:50% 82%"><figcaption class=chip>The Foundry for Good team</figcaption></figure><div class="tiles st q4" style="--n:4"><div class=tile><span class=num>14</span><span>years building</span></div><div class=tile><span class=num>7</span><span>profitable companies</span></div><div class=tile><span class=num>100+</span><span>team members in the Philippines</span></div><div class=tile><span class=num>8,000+</span><span>clients across the portfolio</span></div></div></div><p class=sl>Some of the companies in the portfolio</p><div class=logos><img src="img/logos/double-the-donation.png" alt="Double the Donation" style="--k:1.5"><img src="img/logos/nexus-marketing.png" alt="Nexus Marketing" style="--k:1.2"><img src="img/logos/getting-attention.png" alt="Getting Attention" style="--k:1.3"><img src="img/logos/tradewing.png" alt="Tradewing" style="--k:1.05"><img src="img/logos/ecardwidget.png" alt="eCardWidget" style="--k:1.35"><img src="img/logos/fuller-focus.png" alt="Fuller Focus" style="--k:0.78"></div></section>
+</div></main></div><div class=pg><div class=rh><span>Social Good Hackathon · Offline info session</span><span>Page 2 of 7</span></div><div class=bd><div class=in>
+<section class=sec><h2>The people behind Foundry for Good</h2><p class=sl>Investment partners</p><div class="ppl lg" style="--n:3"><div class=per><img src="img/people/adam-weinger.jpg" alt=""><div><b>Adam Weinger</b><span>Founder and President, Double the Donation</span></div><div class=lgs><img src="img/logos/ffg.png" alt="Foundry for Good" style="--k:1.25"><img src="img/logos/double-the-donation.png" alt="Double the Donation" style="--k:1.5"></div></div><div class=per><img src="img/people/rafi-norberg.jpg" alt=""><div><b>Rafi Norberg</b><span>President, Nexus Marketing</span></div><div class=lgs><img src="img/logos/ffg.png" alt="Foundry for Good" style="--k:1.25"><img src="img/logos/nexus-marketing.png" alt="Nexus Marketing" style="--k:1.2"></div></div><div class=per><img src="img/people/kanwei-li.jpg" alt=""><div><b>Kanwei Li</b><span>CTO, Double the Donation</span></div><div class=lgs><img src="img/logos/ffg.png" alt="Foundry for Good" style="--k:1.25"><img src="img/logos/double-the-donation.png" alt="Double the Donation" style="--k:1.5"></div></div></div><p class=sl>Portfolio company leads</p><div class="ppl" style="--n:4"><div class=per><img src="img/people/lomesh-shah.jpg" alt=""><div><b>Lomesh Shah</b><span>CEO, Tradewing</span></div><div class=lgs><img src="img/logos/tradewing.png" alt="Tradewing" style="--k:1.05"></div></div><div class=per><img src="img/people/jessica-king.jpg" alt=""><div><b>Jessica King</b><span>Director, Getting Attention</span></div><div class=lgs><img src="img/logos/getting-attention.png" alt="Getting Attention" style="--k:1.3"></div></div><div class=per><img src="img/people/tim-badolato.jpg" alt=""><div><b>Tim Badolato</b><span>CEO, eCardWidget</span></div><div class=lgs><img src="img/logos/ecardwidget.png" alt="eCardWidget" style="--k:1.35"></div></div><div class=per><img src="img/people/alexander-bushe.jpg" alt=""><div><b>Alexander Bushe</b><span>CEO, Fuller Focus</span></div><div class=lgs><img src="img/logos/fuller-focus.png" alt="Fuller Focus" style="--k:0.78"></div></div></div><p class=sl>Advisors</p><div class="ppl" style="--n:4"><div class=per><img src="img/people/salvatore-salpietro.jpg" alt=""><div><b>Salvatore Salpietro</b><span>Chief Growth Officer, Dataro</span></div><div class=lgs><img src="img/logos/dataro.png" alt="Dataro" style="--k:0.8"></div></div><div class=per><img src="img/people/travis-rush.jpg" alt=""><div><b>Travis Rush</b><span>CEO, Kellen</span></div><div class=lgs><img src="img/logos/kellen.png" alt="Kellen" style="--k:0.95"></div></div><div class=per><img src="img/people/steve-johns.jpg" alt=""><div><b>Steve Johns</b><span>CEO, Boardable</span></div><div class=lgs><img src="img/logos/boardable.svg" alt="Boardable" style="--k:0.85"></div></div><div class=per><img src="img/people/jacob-fabbri.jpg" alt=""><div><b>Jacob Fabbri</b><span>CMO, FinQuery</span></div><div class=lgs><img src="img/logos/finquery.png" alt="FinQuery" style="--k:1.3"></div></div></div></section>
+<div class=row><section class=sec><h2>Why we run this hackathon</h2><p class=q>It's our way to get to know <em>aspiring Filipino entrepreneurs</em> with great ideas for social good.</p>
+<p class=lead>Most operators capable of running a company never get the chance to lead one. Foundry for Good removes that barrier.</p></section><section class=sec><h2>No commitment</h2><p class="lead big">Joining doesn't commit anyone to start a business with us.</p>
+<p class=lead>Even if your team wins.</p></section></div>
+<section class=sec><h2>The Foundry for Good Venture Studio</h2><p class=lead>This is who's hosting the hackathon. It's what we do as a company, and it isn't one of the prizes. Each venture that starts with us has 2 lead roles and moves through 3 phases.</p><div class="tiles pic side" style="--n:2"><div class=tile><img src="img/site/ffg-roundtable.jpg" alt="Operators leading a roundtable discussion" style="object-position:50% 55%"><div class=tx><span class=tag>Business and Operations Lead</span><b>Runs the company</b><span>Go-to-market, customer acquisition, key hiring, and P&amp;L, from day one.</span></div></div><div class=tile><img src="img/site/ffg-engine.jpg" alt="People working at laptops building software" style="object-position:50% 60%"><div class=tx><span class=tag>Technical Lead</span><b>Builds the product</b><span>Product strategy, system architecture, and engineering execution.</span></div></div></div><div class=steps><div class=step><b>1</b><span>Validate, match and capitalize</span></div><div class=step><b>2</b><span>Build the product and deploy the engine</span></div><div class=step><b>3</b><span>Reach profitability and compound</span></div></div><p class=lead>2 numbers for the studio as a whole, separate from the hackathon: more than ₱100 million in total funding allocated, and 5 to 12 new ventures to be launched.</p></section>
+</div></div></div><div class=pg><div class=rh><span>Social Good Hackathon · Offline info session</span><span>Page 3 of 7</span></div><div class=bd><div class=in>
+<div class=row><section class=sec><h2>The FFG Advantage</h2><p class=q>We don't just fund ventures, <em>we build alongside them.</em></p>
+<p class=lead>Where we build alongside a venture:</p>
+<ul class=ideas style="--rows:5;grid-template-columns:minmax(0,1fr)"><li>Marketing and growth</li><li>Product and business strategy</li><li>Finance and back-office</li><li>Network and partnerships</li><li>Sector advisors</li></ul></section><section class=sec><h2>Our network in numbers</h2><div class="tiles st" style="--n:2"><div class=tile><span class=num>500+</span><span>partners in the space</span></div><div class=tile><span class=num>8,000+</span><span>clients across the portfolio</span></div></div><div class="tiles st" style="--n:2"><div class=tile><span class=num>7</span><span>operating holding companies</span></div><div class=tile><span class=num>17</span><span>domains across the network</span></div></div></section></div>
+<div class=ch id=the-hackathon><b>Part 2 of 3</b><span>The hackathon</span></div>
+<div class=row><section class=sec><h2>What it is</h2><p class="lead big">A one-day hackathon where teams build a minimum viable product (MVP) that helps power social good. Use one of our ideas, or bring one of your own.</p>
+<p class=lead>On the day, you build with your team and present what you made to the judges.</p></section><section class=sec><h2>What you need</h2><p class=q>All you need is <em>a pitch deck</em> presenting your concept.</p>
+<p class=lead>An actual finalized MVP or demo is a plus, but not required.</p></section></div>
+<div class=row><section class=sec><h2>Who should apply</h2><p class="lead big">Anyone interested in entrepreneurship, and that includes college students.</p>
+<p class=lead>Any and all skillsets are welcome. The best teams mix skills, like a designer, a programmer and a business person.</p></section><section class=sec><h2>2 questions from our FAQ</h2><div class="qas sm"><div class=qa><h3>Do I need to know how to code?</h3><div class=a><p><span class=yn>No.</span> Teams mix skills, and a team without a developer can win.</p></div></div><div class=qa><h3>Do I need a team or an idea before I apply?</h3><div class=a><p><span class=yn>No.</span> We're happy to pair you with a team, and we can give you one of our ideas.</p></div></div></div></section></div>
+</div></div></div><div class=pg><div class=rh><span>Social Good Hackathon · Offline info session</span><span>Page 4 of 7</span></div><div class=bd><div class=in>
+<section class="sec hstk" id=ideas><div><h2>Foundry for Good's 10 ideas</h2><p class=lead>All 10 help nonprofits. Or bring your own idea.</p></div><img class="stk lock" src="img/stickers/ideas-lock.png" alt="" aria-hidden=true></section>
+<div class=idg><article class=idea><div class=ph><img src="img/ideas/01-website-laptop.jpg" alt="A laptop showing a website on a desk" style="object-position:50% 70%"><b>1</b></div><h3>Website creation for nonprofits</h3><dl><dt>The problem</dt><dd>Many small nonprofits run on outdated websites that staff can&#x27;t easily update, so donors and volunteers can&#x27;t find what they need.</dd><dt>What you could build</dt><dd>A done-for-you website service with simple templates the nonprofit&#x27;s own team can edit, sold as a monthly plan.</dd></dl><a class=more href="01-websites.html">Read this idea&#39;s brief</a></article><article class=idea><div class=ph><img src="img/ideas/02-marketing.jpg" alt="A team meeting" style="object-position:50% 40%"><b>2</b></div><h3>Fractional marketing, fundraising or back-office support for nonprofits</h3><dl><dt>The problem</dt><dd>Small nonprofits can&#x27;t afford full-time marketing, fundraising or admin staff, so this work falls through the cracks.</dd><dt>What you could build</dt><dd>A shared expert team that nonprofits book by the month, sold as a subscription.</dd></dl><a class=more href="02-fractional.html">Read this idea&#39;s brief</a></article></div>
+<div class=idg><article class=idea><div class=ph><img src="img/ideas/03-bookkeeping.jpg" alt="A woman working at her laptop" style="object-position:50% 0"><b>3</b></div><h3>Nonprofit bookkeeping and accounting</h3><dl><dt>The problem</dt><dd>Nonprofit books follow special rules, like tracking restricted grants, and are often kept by volunteers in spreadsheets.</dd><dt>What you could build</dt><dd>A bookkeeping service built for nonprofits, with monthly closes and grant-ready reports.</dd></dl><a class=more href="03-bookkeeping.html">Read this idea&#39;s brief</a></article><article class=idea><div class=ph><img src="img/ideas/04-design.jpg" alt="Branding work for a client" style="object-position:50% 50%"><b>4</b></div><h3>Nonprofit-focused creative and design</h3><dl><dt>The problem</dt><dd>Nonprofits need a steady stream of posts, reports and event materials but rarely have a designer on staff.</dd><dt>What you could build</dt><dd>A design subscription with on-brand templates and quick turnaround on every request.</dd></dl></article></div>
+<div class=idg><article class=idea><div class=ph><img src="img/ideas/05-planned-giving.jpg" alt="A hand holding up a heart" style="object-position:50% 0"><b>5</b></div><h3>Planned giving support for nonprofits</h3><dl><dt>The problem</dt><dd>Gifts in wills can be a major source of support, but most small nonprofits never ask for them.</dd><dt>What you could build</dt><dd>A toolkit and outreach service that helps nonprofits start and run a planned giving program.</dd></dl><a class=more href="05-planned-giving.html">Read this idea&#39;s brief</a></article><article class=idea><div class=ph><img src="img/ideas/06-sponsorships.jpg" alt="Two professionals shaking hands" style="object-position:50% 50%"><b>6</b></div><h3>Corporate sponsorships for nonprofit events and programs</h3><dl><dt>The problem</dt><dd>Nonprofits struggle to find and pitch companies that would sponsor their events and programs.</dd><dt>What you could build</dt><dd>A matchmaking and pitch service that pairs nonprofits with likely sponsors and prepares the sponsorship package.</dd></dl><a class=more href="06-sponsorships.html">Read this idea&#39;s brief</a></article></div>
+<div class=idg><article class=idea><div class=ph><img src="img/ideas/07-donor-data.jpg" alt="A data dashboard" style="object-position:50% 0"><b>7</b></div><h3>Donor data cleanup and updating for nonprofits</h3><dl><dt>The problem</dt><dd>Donor lists fill up with duplicates, typos and old addresses, so mail bounces and gifts go unthanked.</dd><dt>What you could build</dt><dd>A recurring cleanup service that keeps a nonprofit&#x27;s donor records accurate and up to date.</dd></dl><a class=more href="07-donor-data.html">Read this idea&#39;s brief</a></article><article class=idea><div class=ph><img src="img/ideas/08-grants.jpg" alt="Someone researching grants on a laptop" style="object-position:50% 0"><b>8</b></div><h3>Grant research and grant writing for nonprofits</h3><dl><dt>The problem</dt><dd>Finding the right grants and writing strong applications takes hours that small teams don&#x27;t have.</dd><dt>What you could build</dt><dd>A grant service that finds well-matched grants and drafts the applications for the nonprofit to review.</dd></dl><a class=more href="08-grants.html">Read this idea&#39;s brief</a></article></div>
+</div></div></div><div class="pg tight"><div class=rh><span>Social Good Hackathon · Offline info session</span><span>Page 5 of 7</span></div><div class=bd><div class=in>
+<div class=idg><article class=idea><div class=ph><img src="img/ideas/09-thank-you.jpg" alt="Two colleagues chatting over coffee" style="object-position:50% 30%"><b>9</b></div><h3>Donor thank-you and stewardship programs</h3><dl><dt>The problem</dt><dd>Donors who aren&#x27;t thanked quickly and personally are less likely to give again.</dd><dt>What you could build</dt><dd>A service or tool that sends timely, personal thank-yous and follow-ups for every gift.</dd></dl><a class=more href="09-thank-you.html">Read this idea&#39;s brief</a></article><article class=idea><div class=ph><img src="img/ideas/10-crm.jpg" alt="A woman working at her desk" style="object-position:50% 0"><b>10</b></div><h3>CRM setup and data migration for small nonprofits</h3><dl><dt>The problem</dt><dd>Small nonprofits outgrow spreadsheets but get stuck moving their records into a proper donor database.</dd><dt>What you could build</dt><dd>A setup and migration service that moves their data into the right CRM and trains the team to use it.</dd></dl><a class=more href="10-crm.html">Read this idea&#39;s brief</a></article></div>
+<section class=sec><h2>Before you apply, pick one</h2><p class=q>Which idea would your team build, and <em>who would you need?</em></p>
+<p class=lead>For example, website creation for nonprofits needs a builder who builds the site, a designer who makes it look good, a copywriter who writes the words, and someone who thinks about the business side, like sales and costs.</p>
+<p class=lead>No answer yet? You can still apply.</p></section>
+<div class=ch id=the-day><b>Part 3 of 3</b><span>The day and how to apply</span></div>
+<div class=row><section class=sec><h2>Schedule: Saturday, January 23, 2027</h2><ul class=card><li><b>8:30 AM</b><span>Check-in</span></li><li><b>9:00 AM</b><span>Kickoff</span></li><li><b>9:00 AM to 3:00 PM</b><span>Build with your team</span></li><li><b>12:00 to 1:00 PM</b><span>Lunch</span></li><li><b>3:00 to 5:00 PM</b><span>Pitches to the judges</span></li><li><b>5:00 to 5:30 PM</b><span>Awards</span></li><li><b>From 5:30 PM</b><span>Mixer and dinner</span></li></ul></section><section class=sec><h2>Before you come</h2><dl class=card><div><dt>Where</dt><dd>Common Ground, Rockwell, Makati, 21st floor</dd></div><div><dt>Week before</dt><dd>We send the problem brief to every team the week before the event.</dd></div><div><dt>Bring</dt><dd>Your laptop, your charger and a valid ID for the building's front desk.</dd></div></dl></section></div>
+<section class=sec><h2>Common Ground, Rockwell, Makati</h2><div class=venue><figure class="fig v1"><img src="img/venue/cg-the-grounds.jpg" alt="The Grounds at Common Ground: sofas, plants and tables in a bright open room" style="object-position:60% 50%"><figcaption class=chip>The Grounds</figcaption></figure><figure class="fig"><img src="img/venue/cg-window-seat.jpg" alt="A window seat at Common Ground with a view of Makati&#x27;s towers" style="object-position:50% 50%"><figcaption class=chip>Window seats</figcaption></figure><figure class="fig"><img src="img/venue/cg-team-table.jpg" alt="Four people working on laptops around a table in a Common Ground board room" style="object-position:50% 50%"><figcaption class=chip>Board room</figcaption></figure><figure class="fig"><img src="img/venue/cg-session-room.jpg" alt="A presenter at a whiteboard in a Common Ground meeting room" style="object-position:50% 50%"><figcaption class=chip>Meeting room</figcaption></figure><div class="fig cg"><img src="img/venue/cg-logo.svg" alt="Common Ground"><span>Photos: Common Ground</span></div><img class="stk heart" src="img/stickers/heart.png" alt="" aria-hidden=true></div></section>
+</div></div></div><div class=pg><div class=rh><span>Social Good Hackathon · Offline info session</span><span>Page 6 of 7</span></div><div class=bd><div class=in>
+<div class=row><section class=sec><h2>Does it cost anything to join?</h2><p class=q>No. <em>It's free.</em></p><p class=lead>Transport, lunch and dinner are provided.</p></section><section class=sec><h2>How transport works</h2><dl class=card><div><dt>Transport</dt><dd>We pay your actual round-trip fare, up to ₱1,500, by GCash or bank transfer. Send us your receipts or app screenshots after the event.</dd></div><div><dt>No receipt?</dt><dd>For a jeepney or bus ride, tell us the fare and we'll pay up to ₱400.</dd></div><div><dt>On us</dt><dd>Lunch, snacks, dinner and Wi-Fi.</dd></div></dl></section></div>
+<section class=sec><h2>Prizes for the top 3 teams</h2><div class=prz><figure class="fig"><img src="img/site/ffg-award.jpg" alt="A team on stage under a Grand Prize Award slide" style="object-position:50% 45%"></figure><div><p class=q><em>₱350,000</em> in total.</p><div class="tiles stack" style="--n:3"><div class=tile><span class=tag>1st place</span><span class=num>₱200,000</span></div><div class=tile><span class=tag>2nd place</span><span class=num>₱100,000</span></div><div class=tile><span class=tag>3rd place</span><span class=num>₱50,000</span></div></div></div></div></section>
+<section class=sec><h2>Teams</h2><p class=lead>You can apply on your own or as a team. If you don't have a team, we're happy to pair you with one. Each team will have 3 to 4 people. These are some backgrounds we think would go great on a team:</p><div class="tiles pic t4" style="--n:4"><div class=tile><img src="img/roles/developer.jpg" alt="A team working on laptops at a round table during a Foundry for Good event" style="object-position:50% 50%"><div class=tx><b>Developer or builder</b><span>Makes the product, with code, no-code or AI tools.</span></div></div><div class=tile><img src="img/roles/designer.jpg" alt="A participant looking down at her screen while she works" style="object-position:50% 35%"><div class=tx><b>Designer</b><span>Shapes how it looks and feels, on screen or on paper.</span></div></div><div class=tile><img src="img/roles/copywriter.jpg" alt="Two participants reading and writing together at one laptop" style="object-position:50% 50%"><div class=tx><b>Copywriter</b><span>Writes the words for the website and the pitch.</span></div></div><div class=tile><img src="img/roles/business.jpg" alt="A speaker with a microphone talking to a seated group in a classroom" style="object-position:50% 50%"><div class=tx><b>Business and operations</b><span>Thinks about sales, finance or strategy.</span></div></div></div><p class=lead>Not one of these 4? Apply anyway. Any and all skillsets are welcome.</p></section>
+</div></div></div><div class=pg><div class=rh><span>Social Good Hackathon · Offline info session</span><span>Page 7 of 7</span></div><div class=bd><div class=in>
+<section class=sec id=apply><h2>How to apply</h2><div class=apl><div><div class=steps><div class=step><b>1</b><span>Go to the hackathon page</span></div><div class=step><b>2</b><span>Pick Apply as an individual or Apply as a team</span></div><div class=step><b>3</b><span>Apply by January 10</span></div></div><p class=lead>The hackathon page is <a href="https://venturestudio.foundryforgood.com/hackathon">venturestudio.foundryforgood.com/hackathon</a>. Apply early so you have more time to plan what you'll build. Once we've read your application, we'll be in touch.</p><div class=go><a class=p href="https://venturestudio.foundryforgood.com/hackathon">Apply now</a></div></div><figure class="fig"><img src="img/site/group-photo.jpg" alt="A large group of participants sitting and standing together at a Foundry for Good event" style="object-position:50% 70%"></figure></div></section>
+<section class=sec><h2>Still have questions?</h2><div class="tiles " style="--n:3"><div class=tile><b>The FAQ video</b><span>About 6 minutes. <a href="https://venturestudio.foundryforgood.com/assets/hackathon/faq.mp4" style="color:var(--rust);font-weight:600">Watch it</a> or <a href="faq.html" style="color:var(--rust);font-weight:600">read it instead</a>.</span></div><div class=tile><b>The full FAQ</b><span>On the main page, at <a href="https://venturestudio.foundryforgood.com/hackathon" style="color:var(--rust);font-weight:600">venturestudio.foundryforgood.com/hackathon</a>.</span></div><div class=tile><b>LinkedIn</b><span>If your question still isn't answered, <a href="https://www.linkedin.com/in/hugh-s-4b0b98411/" style="color:var(--rust);font-weight:600">message Hugh Sasil</a>, Venture Associate at Foundry for Good.</span></div></div></section>
+<section class=sec><h2>If you only remember 3 things</h2><div class=steps><div class=step><b>1</b><span>All you need is a pitch deck presenting your concept</span></div><div class=step><b>2</b><span>Any and all skillsets are welcome</span></div><div class=step><b>3</b><span>Applications close on January 10</span></div></div></section>
+</div></div><footer class=ft><div class=in><div><div class=big>All you need is a pitch deck.</div><div class=small>An actual finalized MVP or demo is a plus, but not required.</div></div>
+<a href="https://venturestudio.foundryforgood.com/hackathon">Apply now</a></div></footer></div></div></body></html>
