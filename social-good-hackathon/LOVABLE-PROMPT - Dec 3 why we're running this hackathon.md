@@ -2,8 +2,8 @@
 
 The hackathon lives inside the **Foundry Venture Studio** Lovable project at **/hackathon** (`src/lib/hackathon/index.html`), with its files under `public/assets/hackathon/`. This prompt adds one block inside the #about section of /hackathon. Nothing else changes.
 
-Source: `why-section.html` in this folder, commit 20279ae (built from `venture-hackathon/website/Why section - Dec 3 v21.html`). Every link below is pinned to that commit so Lovable can't read a cached copy.
-Preview: https://raw.githack.com/HAS2-phlang/ffg-vs-reference/20279ae5c212f38d57b06191a223430be0a0c7de/social-good-hackathon/why-section.html
+Source: `why-section.html` in this folder, commit 72cb2b3 (built from `venture-hackathon/website/Why section - Dec 3 v22.html`: v21 plus the flywheel mark on top). Every link below is pinned to that commit so Lovable can't read a cached copy.
+Preview: https://raw.githack.com/HAS2-phlang/ffg-vs-reference/72cb2b3c623053bdfc3871172bd54701aba4439d/social-good-hackathon/why-section.html
 
 ---
 
@@ -15,19 +15,19 @@ In src/lib/hackathon/index.html, inside <section id="about">, insert the block r
 
 2. THE BLOCK
 Read this file in full first:
-https://raw.githubusercontent.com/HAS2-phlang/ffg-vs-reference/20279ae5c212f38d57b06191a223430be0a0c7de/social-good-hackathon/why-section.html
+https://raw.githubusercontent.com/HAS2-phlang/ffg-vs-reference/72cb2b3c623053bdfc3871172bd54701aba4439d/social-good-hackathon/why-section.html
 Copy everything from the comment <!-- FFG Social Good Hackathon: "Why we're running this hackathon" ... --> down to and including the closing </script> after the <template>. That is three parts: <div id="ffg-why-host">, <template id="ffg-why-tpl"> (its <style> and markup) and the <script>. Copy them exactly.
 The script puts the template inside a shadow root on #ffg-why-host, so the block's CSS (class names like .wrap, .stage, .people, .eyebrow) cannot affect the rest of /hackathon and the page's CSS cannot affect the block. Keep it that way: do not move the block's CSS into site.css, do not convert it to Tailwind or React components, do not rename classes.
 The script must run on /hackathon after the block is in the page. If it does not run, the block stays empty.
 
 3. FILES TO ADD (copy each file into public/assets/hackathon/why/, keeping the sub-folder and file name)
-Base URL: https://raw.githubusercontent.com/HAS2-phlang/ffg-vs-reference/20279ae5c212f38d57b06191a223430be0a0c7de/social-good-hackathon/assets/why/
+Base URL: https://raw.githubusercontent.com/HAS2-phlang/ffg-vs-reference/72cb2b3c623053bdfc3871172bd54701aba4439d/social-good-hackathon/assets/why/
 - people/ : adam-weinger.jpg, rafi-norberg.jpg, kanwei-li.jpg, lomesh-shah.jpg, jessica-king.jpg, tim-badolato.jpg, alexander-bushe.jpg, salvatore-salpietro.jpg, travis-rush.jpg, steve-johns.jpg, jacob-fabbri.jpg
 - logos/ : logo-dtd-trim.png, logo-dtd.png, logo-nexus.png, logo-nxunite.png, logo-tradewing.png, logo-getting-attention.png, logo-ecardwidget.png, logo-fuller-focus.png, logo-adv-dataro.png, logo-adv-kellen.png, logo-adv-boardable.svg, logo-adv-finquery.png
 - stock/ : marketing.jpg, strategy.jpg, finance.jpg, network.jpg, advisors-ffg.jpg
 - video/ : ffg-people-reel-v7.mp4 (3,325,861 bytes), ffg-people-reel-v7-poster.jpg
 That is 30 files. If you cannot copy the .mp4, do not substitute anything and do not drop the video. Point the video src at this CDN copy instead and tell me you did:
-https://cdn.jsdelivr.net/gh/HAS2-phlang/ffg-vs-reference@20279ae5c212f38d57b06191a223430be0a0c7de/social-good-hackathon/assets/why/video/ffg-people-reel-v7.mp4
+https://cdn.jsdelivr.net/gh/HAS2-phlang/ffg-vs-reference@72cb2b3c623053bdfc3871172bd54701aba4439d/social-good-hackathon/assets/why/video/ffg-people-reel-v7.mp4
 
 4. PATHS IN THE SOURCE -> PATHS ON THE SITE
 Change assets/why/... to /assets/hackathon/why/... everywhere in the block: in the markup (the <video> src and poster), in the CSS, and in the script's string constants (the line const P = 'assets/why/people/', L = 'assets/why/logos/'; and the line const SP = 'assets/why/stock/';).
