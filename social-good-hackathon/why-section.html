@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Why we're running this hackathon (section source)</title><link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800&family=Inter:wght@400;500;600;700&family=Anton&family=Kaushan+Script&display=swap" rel="stylesheet"></head><body style="margin:0;background:#F7F4EE;font-family:Inter,sans-serif"><div style="max-width:1216px;margin:0 auto;padding:0 24px">
+<!-- FFG Social Good Hackathon: "Why we're running this hackathon" (Dec 3, built from Why section - Dec 3 v21.html).
+     Goes inside #about, right after the "On the day, you build with your team..." pill. -->
+<div id="ffg-why-host" style="display:block"></div>
+<template id="ffg-why-tpl"><style>
+:host{--ink:#10262F;--navy:#16323E;--cream:#F7F4EE;--board:#EDE3D0;--mus:#E3A73B;--rust:#B5502D;--teal:#2F6E8F;--flame:#E8906B;--ffg:#FE8555;--muted:#4C5A61;--line:#D9CDB6}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--cream);color:var(--ink);font-family:Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+img{display:block}
+a{color:inherit}
+
+/* ---------- Hugh's control panel (not part of the site) ---------- */
+.panel{max-width:1216px;margin:0 auto;padding:28px 24px 6px;font-size:14.5px;line-height:1.5}
+.panel h1{font:800 24px Archivo;margin-bottom:6px}
+.panel p{color:var(--muted);max-width:860px}
+.panel ul{margin:8px 0 0 18px;color:var(--muted);max-width:860px}
+.toggle{display:inline-flex;flex-wrap:wrap;margin:14px 0 6px;border:2px solid var(--ink);border-radius:14px;overflow:hidden}
+.toggle button{font:600 13.5px Inter;padding:8px 14px;border:0;background:#fff;color:var(--ink);cursor:pointer}
+.toggle button.on{background:var(--ink);color:#fff}
+.edits{width:100%;border-collapse:collapse;margin:10px 0 4px;background:#fff;border-radius:12px;overflow:hidden;font-size:13.5px}
+.edits th,.edits td{padding:9px 12px;border-bottom:1px solid #eee;text-align:left;vertical-align:top}
+.edits th{background:#efe9dd;font-size:12px;letter-spacing:.06em;text-transform:uppercase}
+.edits del{color:#a33}.edits ins{color:#1d6b3a;text-decoration:none;font-weight:700}
+.jump{display:flex;gap:16px;flex-wrap:wrap;margin:12px 0}.jump a{font:600 13.5px Inter;color:var(--rust)}
+
+/* option frame + faded page context */
+.opt{border-top:3px dashed #d8cfbd;margin-top:28px}
+.opt-tag{max-width:1216px;margin:0 auto;padding:14px 24px 0;font:700 12px Inter;letter-spacing:.12em;text-transform:uppercase;color:var(--rust)}
+.opt-tag span{color:var(--muted);font-weight:500;letter-spacing:0;text-transform:none;font-size:13.5px;margin-left:8px}
+.ctx{max-width:1216px;margin:0 auto;padding:0 24px;opacity:.38;pointer-events:none}
+.ctx-day{display:flex;justify-content:center;padding:18px 0 4px}
+.ctx-day span{background:#fff;border-radius:999px;padding:10px 18px;font:600 15px Inter;box-shadow:0 2px 10px rgba(16,38,47,.08);text-align:center}
+.eyebrow{display:flex;align-items:center;gap:14px;font:600 13px Inter;letter-spacing:.14em;text-transform:uppercase;color:var(--ink)}
+.eyebrow::after{content:"";flex:1;height:1px;background:var(--line)}
+.ctx .eyebrow{padding:8px 0 22px}
+
+/* ================= the new section (what goes on the site) ================= */
+.wrap{max-width:1216px;margin:0 auto;padding:0 24px}
+.why{padding:40px 0 44px}
+.why .l1{font:800 34px/1.18 Archivo;letter-spacing:-.015em}
+.why .l1 b{color:var(--rust)}
+.why .lx{font:500 17px/1.6 Inter;color:var(--muted)}
+.why .lx b{color:var(--ink);font-weight:700}
+.why .nocommit{font:600 14px/1.5 Inter;color:var(--ink);display:none}
+body.concise .why .nocommit{display:block}
+
+/* --- the flywheel stage --- */
+.stage{position:relative;overflow:hidden;border-radius:24px;background:
+  radial-gradient(circle at 50% 52%,rgba(255,255,255,.10),rgba(255,255,255,0) 46%),
+  radial-gradient(rgba(247,244,238,.07) 1.2px,transparent 1.3px) 0 0/22px 22px,
+  linear-gradient(160deg,#1B3A47,#10262F);isolation:isolate}
+.fw-label{position:absolute;left:18px;top:16px;display:flex;align-items:center;gap:7px;background:var(--cream);color:var(--navy);font:800 16px/1 Archivo;letter-spacing:-.01em;padding:8px 13px 9px 10px;border-radius:10px;box-shadow:3px 4px 0 #071419;transform:rotate(-2.5deg);z-index:30;transition:opacity .35s}
+.fw-label svg{width:18px;height:18px;flex:none}
+@media (max-width:760px){.fw-label{font-size:13.5px;padding:7px 10px 8px 8px;left:12px;top:12px}.fw-label svg{width:15px;height:15px}}
+.fw-glow{position:absolute;border-radius:50%;background:radial-gradient(closest-side,rgba(255,255,255,.42),rgba(255,255,255,.12) 55%,transparent 78%);pointer-events:none}
+.fw-ring{position:absolute;border-radius:50%;border:4px solid rgba(255,255,255,.9);opacity:0;pointer-events:none}
+.fw-3d{position:absolute;perspective:900px;z-index:15;filter:drop-shadow(0 10px 18px rgba(0,0,0,.35))}
+.fw-in{position:absolute;inset:0;transform-style:preserve-3d}
+.fw-in img{position:absolute;inset:0;width:100%;height:100%}
+.fw-chip{position:absolute;left:0;top:0;display:flex;max-width:var(--chipmax,260px);align-items:center;gap:8px;background:var(--cream);color:var(--ink);border-radius:14px;padding:8px 12px 8px 9px;font:700 12.5px/1.2 Inter;box-shadow:0 8px 20px rgba(0,0,0,.28);will-change:transform,opacity}
+.fw-chip i{width:22px;height:22px;border-radius:50%;flex:none;display:grid;place-items:center}
+.fw-chip i svg{width:13px;height:13px}
+.fw-tile{position:absolute;left:0;top:0;background:#fff;border-radius:12px;box-shadow:0 10px 24px rgba(0,0,0,.32);display:grid;place-items:center;padding:8px 12px;will-change:transform,opacity}
+.fw-tile img{max-width:100%;max-height:100%;object-fit:contain}
+
+/* --- people (links to LinkedIn) --- */
+.people{background:var(--board);border-radius:26px;padding:20px 18px 20px;display:grid;grid-template-columns:3fr 4fr 4fr;gap:0}
+.grp{min-width:0;padding:0 6px}
+.grp+.grp{border-left:1px dashed var(--line)}
+.grp h3{font:800 16px/1.2 Archivo;letter-spacing:-.01em;color:var(--navy);margin-bottom:14px}
+.grp h3 i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:8px;vertical-align:1px;box-shadow:1.5px 1.5px 0 var(--ink)}
+.faces{display:grid;gap:2px}
+.g3 .faces{grid-template-columns:repeat(3,1fr)}
+.g4 .faces{grid-template-columns:repeat(4,1fr)}
+.pp{display:flex;flex-direction:column;align-items:center;text-align:center;text-decoration:none;min-width:0;border-radius:14px;padding:4px 2px 6px;transition:background .2s}
+.pp:hover,.pp:focus-visible{background:rgba(255,255,255,.55)}
+.pp:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+.phw{position:relative;transition:transform .2s}
+.pp:hover .phw{transform:translateY(-3px)}
+.ph{width:68px;height:68px;border-radius:50%;object-fit:cover;object-position:50% 18%;border:3px solid var(--cream);box-shadow:2px 3px 0 var(--ink);background:#F3A25C}
+.li{position:absolute;right:-3px;bottom:0;width:20px;height:20px;border-radius:5px;background:#0A66C2;border:2px solid var(--cream);display:grid;place-items:center}
+.li svg{width:10px;height:10px;fill:#fff}
+.nm{font:700 13px/1.25 Inter;margin-top:9px;text-wrap:balance}
+.pp:hover .nm{text-decoration:underline;text-underline-offset:3px}
+.rl{font:500 12px/1.3 Inter;color:var(--muted);margin-top:2px;text-wrap:balance}
+.lgw{height:24px;display:flex;align-items:center;justify-content:center;margin-top:4px}
+@media (min-width:761px){.nm{min-height:2.5em;display:flex;align-items:flex-end;justify-content:center}.rl{min-height:2.6em}}
+.lg{width:auto;max-width:84px;object-fit:contain}
+
+/* ===== OPTION A: words left, flywheel right ===== */
+.A .split{display:grid;grid-template-columns:1fr 1.1fr;gap:40px;align-items:center;margin:20px 0 16px}
+.A .words{display:grid;gap:16px}
+.A .stage{aspect-ratio:1.3/1;width:100%}
+
+/* ===== OPTION B: the flywheel is the hero tile ===== */
+.B .hero{background:linear-gradient(160deg,#1B3A47,#10262F);border-radius:30px;color:#fff;padding:34px 36px 30px;margin-bottom:18px;position:relative;overflow:hidden}
+.B .hero .eyebrow{color:var(--mus)}.B .hero .eyebrow::after{background:rgba(247,244,238,.18)}
+.B .l1{color:#fff;text-align:center;max-width:820px;margin:20px auto 0}
+.B .l1 b{color:var(--flame)}
+.B .row{display:grid;grid-template-columns:1fr 1.5fr 1fr;gap:28px;align-items:center;margin-top:8px}
+.B .lx{color:rgba(255,255,255,.84);font-size:16px}
+.B .lx b{color:#fff}
+.B .stage{aspect-ratio:1.18/1;background:radial-gradient(circle at 50% 52%,rgba(255,255,255,.10),rgba(255,255,255,0) 50%);border-radius:0;overflow:visible}
+.B .nocommit{color:rgba(255,255,255,.9);text-align:center;margin-top:10px}
+
+/* ---------- mobile ---------- */
+@media (max-width:760px){
+ .panel{padding:20px 16px 4px}.wrap,.ctx,.opt-tag{padding-left:16px;padding-right:16px}
+ .why{padding:28px 0 30px}
+ .why .l1{font-size:25px}
+ .why .lx{font-size:15.5px;line-height:1.55}
+ .A .split{grid-template-columns:1fr;gap:20px;margin:18px 0 14px}
+ .A .stage{aspect-ratio:1/1.05}
+ .B .hero{padding:24px 16px 20px;border-radius:22px}
+ .B .l1{font-size:24px;margin-top:14px}
+ .B .row{grid-template-columns:1fr;gap:14px}
+ .B .stage{order:-1;aspect-ratio:1/1}
+ .people{grid-template-columns:1fr;padding:18px 14px;border-radius:20px}
+ .grp{padding:0}.grp+.grp{border-left:0;border-top:1px dashed var(--line);padding-top:14px;margin-top:14px}
+ .grp h3{margin-bottom:10px}
+ .g3 .faces,.g4 .faces{grid-template-columns:1fr 1fr;column-gap:10px;row-gap:10px}
+ .pp{display:grid;grid-template-columns:44px 1fr;column-gap:10px;align-items:start;align-content:center;text-align:left;padding:2px}
+ .phw{align-self:center}
+ .phw{grid-row:span 3}
+ .ph{width:44px;height:44px;border-width:2px;box-shadow:2px 2px 0 var(--ink)}
+ .li{width:16px;height:16px;right:-4px;bottom:-2px;border-radius:4px}.li svg{width:8px;height:8px}
+ .nm{margin-top:0;font-size:13px}.rl{font-size:11.5px}
+ .lgw{justify-content:flex-start;height:18px;margin-top:3px}
+ .fw-chip{font-size:11px;padding:6px 9px 6px 7px;gap:6px;border-radius:11px}
+ .fw-chip i{width:18px;height:18px}
+}
+
+/* ---------- comment form (Hugh's review only, not part of the site) ---------- */
+.cbox{max-width:1216px;margin:18px auto 0;padding:0 24px}
+.cbox .in{background:#fff;border:2px solid var(--ink);border-radius:18px;padding:18px 20px;box-shadow:4px 5px 0 var(--ink)}
+.cbox h2{font:800 19px Archivo;margin-bottom:4px}
+.cbox .sub{font-size:13.5px;color:var(--muted);margin-bottom:12px}
+.cbox form{display:grid;grid-template-columns:150px 170px 1fr auto;gap:10px;align-items:end}
+.cbox label{display:grid;gap:4px;font:600 12px Inter;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.cbox select,.cbox textarea{font:500 14.5px Inter;color:var(--ink);border:1.5px solid #cfc6b4;border-radius:10px;padding:9px 10px;background:#fffdf9;width:100%}
+.cbox textarea{min-height:44px;resize:vertical;text-transform:none;letter-spacing:0}
+.cbox button{font:700 14px Inter;background:var(--rust);color:#fff;border:0;border-radius:999px;padding:12px 20px;cursor:pointer}
+.cbox button:hover{background:#9c4426}
+.cstat{font:600 13px Inter;margin-top:10px;min-height:18px}
+.cstat.ok{color:#1d6b3a}.cstat.warn{color:#a3591b}
+.clist{list-style:none;margin-top:12px;display:grid;gap:8px}
+.clist li{background:#f7f2e8;border-radius:12px;padding:10px 12px;display:grid;grid-template-columns:1fr auto;gap:6px 12px;font-size:14px;line-height:1.45}
+.clist .meta{font:600 12px Inter;color:var(--muted)}
+.clist .txt{grid-column:1/2;white-space:pre-wrap}
+.clist .del{grid-row:1/3;grid-column:2;align-self:start;font:600 12px Inter;color:#a33;background:none;border:0;cursor:pointer;padding:2px 4px}
+.clink{display:inline-block;margin-left:10px;font:700 12.5px Inter;letter-spacing:0;text-transform:none;color:var(--teal)}
+@media (max-width:760px){.cbox{padding:0 16px}.cbox form{grid-template-columns:1fr 1fr}.cbox form label.wide,.cbox form button{grid-column:1/-1}}
+
+/* ---------- v7: research strip in the panel ---------- */
+.refs{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:12px 0 6px}
+.refs figure{background:#fff;border-radius:12px;overflow:hidden;box-shadow:0 2px 10px rgba(16,38,47,.07)}
+.refs img{width:100%;height:150px;object-fit:cover;object-position:top}
+.refs figcaption{padding:8px 10px;font-size:12.5px;line-height:1.4;color:var(--muted)}
+.refs figcaption b{color:var(--ink)}
+details.copy{margin-top:8px}details.copy summary{cursor:pointer;font:700 13.5px Inter;color:var(--rust)}
+
+/* ---------- v7: photo cards orbit the flywheel (the promo's act I4 look) ---------- */
+.fw-card{position:absolute;left:0;top:0;width:var(--cw,150px);background:var(--cream);border-radius:14px;padding:5px 5px 7px;box-shadow:0 0 0 2px #071419,3px 4px 0 2px #071419,0 12px 26px rgba(0,0,0,.35);will-change:transform,opacity}
+.fw-card img{width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:10px;display:block}
+.fw-card span{display:flex;align-items:center;gap:6px;font:700 11.5px/1.2 Inter;color:var(--ink);padding:6px 3px 0}
+.fw-card span i{width:8px;height:8px;border-radius:50%;flex:none}
+.A .stage{aspect-ratio:1.16/1}
+
+/* ---------- v7: four heading candidates (instead of the small letter-spaced label) ---------- */
+.spark{position:absolute;width:.62em;height:.62em;right:-.5em;top:-.42em}
+/* 1: the site's own signature (as "What is the Social Good Hackathon?") */
+.h-sig{text-align:center;font:800 46px/1.12 Archivo;letter-spacing:-.02em;color:var(--navy)}
+.h-sig .mk{position:relative;display:inline-block;z-index:0;padding:0 .14em}
+.h-sig .mk::before{content:"";position:absolute;left:0;right:0;top:.16em;bottom:.02em;background:var(--mus);border-radius:.28em .5em .3em .45em;transform:rotate(-1.4deg);z-index:-1}
+/* 2: die-cut sticker (as the "IDEAS" title) */
+.h-stk{display:flex;flex-direction:column;align-items:center;gap:0}
+.h-stk .tab{background:var(--cream);color:var(--navy);font:800 19px Archivo;padding:8px 16px 10px;border-radius:10px 10px 0 0;box-shadow:0 0 0 3px var(--ink);transform:rotate(-2deg) translateY(6px);position:relative;z-index:1}
+.h-stk .big{background:var(--rust);color:#fff;font:400 54px/1 Anton;letter-spacing:.01em;text-transform:uppercase;padding:12px 26px 14px;border-radius:14px;border:5px solid var(--cream);box-shadow:0 0 0 3px var(--ink),7px 8px 0 3px var(--ink);transform:rotate(1.2deg);position:relative;z-index:2}
+/* 3: editorial (as Antler: bold line, one phrase in italic) */
+.h-ed{font:800 50px/1.06 Archivo;letter-spacing:-.025em;color:var(--navy);max-width:900px}
+.h-ed em{font:italic 700 54px/1 Lora;letter-spacing:-.01em;color:var(--rust)}
+.h-ed + .rule{height:3px;width:84px;background:var(--mus);border-radius:3px;margin:16px 0 0}
+/* 4: the message is the headline, with the hero's brush script as the kicker */
+.kick{font:400 30px/1 'Kaushan Script';color:var(--rust);transform:rotate(-3deg);display:inline-block;margin:0 0 6px -2px}
+.H4 .l1{font-size:42px;line-height:1.1}
+.H4 .l1 b{position:relative;display:inline-block;color:var(--navy);z-index:0;padding:0 .1em}
+.H4 .l1 b::before{content:"";position:absolute;left:0;right:0;top:.18em;bottom:.02em;background:var(--mus);border-radius:.28em .5em .3em .45em;transform:rotate(-1.4deg);z-index:-1}
+@media (max-width:760px){
+ .refs{grid-template-columns:1fr 1fr}.refs img{height:110px}
+ .h-sig{font-size:32px}.h-stk .tab{font-size:15px}.h-stk .big{font-size:36px;padding:10px 16px 12px}
+ .h-ed{font-size:34px}.h-ed em{font-size:37px}.kick{font-size:24px}.H4 .l1{font-size:28px}
+ .A .stage{aspect-ratio:1/1.22}
+ .fw-card{padding:4px 4px 5px;border-radius:11px}.fw-card img{border-radius:8px}
+ .fw-card span{font-size:10px;gap:4px;padding:4px 2px 0}.fw-card span i{width:6px;height:6px}
+ .h-sig .spark{top:-.12em;right:-.42em}
+}
+
+/* ---------- v12: the people montage sits under the flywheel (Fable 5.2 placement) ---------- */
+.R .split{grid-template-columns:1fr 1.1fr;align-items:center}
+.R .right{display:flex;flex-direction:column;align-items:flex-end;min-width:0}
+.R .stage{width:100%;aspect-ratio:1.34/1}
+.reel{position:relative;z-index:5;width:78%;margin-top:-16px;margin-right:-6px;transform:rotate(-2deg)}
+.reel .tab{position:absolute;left:14px;top:-15px;z-index:2;display:flex;align-items:center;gap:7px;background:var(--cream);color:var(--navy);font:800 15px/1 Archivo;padding:8px 12px 9px 9px;border-radius:10px;box-shadow:0 0 0 2.5px var(--ink),3px 4px 0 2.5px var(--ink);transform:rotate(-1.5deg)}
+.reel .tab svg{width:16px;height:16px}
+.reel .frame{border-radius:16px;overflow:hidden;border:6px solid var(--cream);box-shadow:0 0 0 3px var(--ink),6px 7px 0 3px var(--ink);background:var(--ink);aspect-ratio:16/9}
+.reel video{display:block;width:100%;height:100%;object-fit:cover}
+@media (max-width:760px){.R .split{grid-template-columns:1fr}.R .right{align-items:stretch}.R .stage{aspect-ratio:1/1.22}.reel{width:100%;margin:24px 0 0;transform:none}}
+
+/* ---------- v15: music, sound toggle, licence credit ---------- */
+.reel .frame{position:relative}
+.snd{position:absolute;right:12px;bottom:12px;z-index:3;width:42px;height:42px;display:grid;place-items:center;background:var(--cream);color:var(--navy);border:0;border-radius:50%;cursor:pointer;padding:0;box-shadow:0 0 0 2px var(--ink),2px 3px 0 2px var(--ink);transition:transform .15s}
+.snd svg{width:22px;height:22px}.snd .i-on{display:none}.snd.on .i-on{display:block}.snd.on .i-off{display:none}
+.snd:hover{transform:scale(1.06);background:#fff}.snd.on{background:var(--mus)}.snd:focus-visible{outline:3px solid var(--teal);outline-offset:3px}
+.reel .credit{font:500 10.5px/1.35 Inter;color:var(--muted);margin:14px 10px 0 0;text-align:right;transform:rotate(2deg)}
+.R .right{padding-bottom:22px}
+.R .reel{margin-right:0}
+.reel .credit a{color:inherit}
+@media (max-width:760px){.reel .credit{transform:none;text-align:left}}
+
+/* ---------- v18: next portfolio company leads on deep navy, Philippine flag ---------- */
+.next{margin-top:16px;border-radius:26px;padding:22px 26px 22px;display:grid;grid-template-columns:210px 1fr;gap:20px;align-items:center;
+  background:radial-gradient(rgba(247,244,238,.06) 1.2px,transparent 1.3px) 0 0/22px 22px,linear-gradient(160deg,#122C38 0%,#0A1B23 100%);box-shadow:0 14px 30px rgba(10,27,35,.22)}
+.nx-flag{margin-bottom:10px}
+.ph-flag{width:46px;height:23px;display:block;border-radius:4px;box-shadow:0 0 0 2px var(--cream),2px 3px 0 2px #050E12;transform:rotate(-3deg)}
+.nx-hd h3{font:800 17px/1.2 Archivo;color:#fff;letter-spacing:-.01em}
+.nx-sub{font:italic 600 15px/1.3 Lora;color:var(--mus);margin-top:6px}
+.seats{list-style:none;display:grid;grid-template-columns:repeat(12,1fr);gap:6px}
+.seat{display:flex;flex-direction:column;align-items:center;gap:5px}
+.seat .q{width:58px;height:58px;border-radius:50%;background:var(--c);color:var(--qc);display:grid;place-items:center;font:800 30px/1 Archivo;border:3px solid #0A1B23;box-shadow:0 0 0 2px var(--c),3px 4px 0 2px #050E12;animation:bob 3.2s ease-in-out var(--d) infinite}
+.seat i{display:block;height:6px;border-radius:4px;background:rgba(247,244,238,.28)}
+.seat i:first-of-type{width:44px;margin-top:6px}.seat i:last-of-type{width:30px}
+.seat.later .q{background:transparent;color:var(--c);border:2.5px dashed var(--c);box-shadow:none;opacity:.85}
+.seat.later i{background:rgba(247,244,238,.12)}
+@keyframes bob{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-4px) rotate(-4deg)}}
+@media (prefers-reduced-motion:reduce){.seat .q{animation:none}}
+@media (max-width:760px){.next{grid-template-columns:1fr;padding:18px 14px;border-radius:20px;gap:14px}.seats{grid-template-columns:repeat(6,1fr);row-gap:14px}.seat .q{width:44px;height:44px;font-size:22px}.seat i:first-of-type{width:34px}.seat i:last-of-type{width:22px}}
+
+/* ---------- v19: no crowding between phone and wide desktop ---------- */
+.why .wrap{container:why / inline-size}
+.seat .q{width:clamp(34px,calc((100cqw - 330px) / 12 - 6px),58px);height:auto;aspect-ratio:1;font-size:clamp(18px,calc((100cqw - 330px) / 24),30px)}
+@container why (max-width:1150px){
+ .people{grid-template-columns:1fr;padding:22px 26px}
+ .grp{display:grid;grid-template-columns:210px 1fr;align-items:center;padding:0}
+ .grp+.grp{border-left:0;border-top:1px dashed var(--line);padding-top:18px;margin-top:18px}
+ .grp h3{margin-bottom:0}
+ .g3 .faces{grid-template-columns:repeat(3,minmax(0,132px))}
+ .g4 .faces{grid-template-columns:repeat(4,minmax(0,132px))}
+ .faces{gap:12px}
+ .next{grid-template-columns:1fr;gap:16px}
+ .nx-hd{display:flex;align-items:center;gap:14px;flex-wrap:wrap}.nx-flag{margin:0}.nx-sub{margin:0}
+ .seat .q{width:clamp(34px,calc((100cqw - 120px) / 12 - 6px),58px);font-size:clamp(18px,calc((100cqw - 120px) / 24),30px)}
+ .seat i:first-of-type{width:70%}.seat i:last-of-type{width:48%}
+}
+@container why (max-width:640px){
+ .grp{display:block}.grp h3{margin-bottom:10px}
+ .g3 .faces,.g4 .faces{grid-template-columns:1fr 1fr}
+ .seats{grid-template-columns:repeat(6,1fr)}
+ .seat .q{width:44px;font-size:22px}
+}
+
+/* ---------- v21: the 5 to 12 line as the prize-card sticker (Hugh's pick B) ---------- */
+.nx-hd h3{margin-bottom:12px}
+.nx-stat.sB b{display:inline-block;background:var(--mus);color:var(--navy);font:400 36px/1 Anton;padding:8px 14px 9px;border-radius:12px;border:3px solid var(--cream);transform:rotate(-2.5deg);box-shadow:3px 4px 0 #050E12}
+.nx-stat.sB span{display:block;font:400 17px/1.15 Anton;color:var(--cream);text-transform:uppercase;margin-top:10px;letter-spacing:.01em}
+@container why (max-width:1150px){.nx-hd{align-items:center;gap:16px}.nx-hd h3{margin-bottom:0}.nx-stat.sB{display:flex;align-items:center;gap:14px}.nx-stat.sB span{margin-top:0}}
+@container why (max-width:640px){.nx-stat.sB{flex-wrap:wrap}.nx-stat.sB b{font-size:30px}}
+
+:host{display:block} .wrap{max-width:none;padding:0} .why{padding:44px 0 52px}</style><section class="why A H4 R" aria-label="Why we're running this hackathon">
+    <div class="wrap">
+      
+      <div class="split">
+        <div class="words">
+          <p class="kick">Why we're running this hackathon</p><p class="l1" data-line="1"></p>
+          <p class="lx" data-line="2"></p>
+          <p class="lx" data-line="3"></p>
+          <p class="nocommit">Joining doesn't commit anyone to start a business with us.</p>
+        </div>
+        <div class="right"><div class="stage" data-flywheel data-pad="44"></div><div class="reel"><span class="tab"><svg viewBox="0 0 200 200" aria-hidden="true"><g fill="none" stroke="#FE8555" stroke-width="16" stroke-linecap="round"><path d="M79 17 L100 65.5 L121 17" transform="rotate(0 100 100)"/><path d="M79 17 L100 65.5 L121 17" transform="rotate(45 100 100)"/><path d="M79 17 L100 65.5 L121 17" transform="rotate(90 100 100)"/><path d="M79 17 L100 65.5 L121 17" transform="rotate(135 100 100)"/><path d="M79 17 L100 65.5 L121 17" transform="rotate(180 100 100)"/><path d="M79 17 L100 65.5 L121 17" transform="rotate(225 100 100)"/><path d="M79 17 L100 65.5 L121 17" transform="rotate(270 100 100)"/><path d="M79 17 L100 65.5 L121 17" transform="rotate(315 100 100)"/></g></svg>Inside Foundry for Good</span><div class="frame"><video src="assets/why/video/ffg-people-reel-v7.mp4" poster="assets/why/video/ffg-people-reel-v7-poster.jpg" autoplay muted loop playsinline preload="auto" aria-label="Foundry for Good people at work, presenting and at events"></video><button type="button" class="snd" aria-pressed="false" aria-label="Play music" title="Play music" onclick="const v=this.closest('.reel').querySelector('video');v.muted=!v.muted;if(!v.muted)v.play();this.classList.toggle('on',!v.muted);this.setAttribute('aria-pressed',String(!v.muted));const l=v.muted?'Play music':'Mute music';this.setAttribute('aria-label',l);this.title=l;"><svg class="i-off" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9v6h4l5 4V5L7 9H3z" fill="currentColor"/><path d="M16 9l5 6M21 9l-5 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg><svg class="i-on" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9v6h4l5 4V5L7 9H3z" fill="currentColor"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button></div><p class="credit">Music: "Voxel Revolution" Kevin MacLeod (incompetech.com), licensed under <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a></p></div></div>
+      </div>
+      <div class="people" data-people></div>
+      <div class="next" role="group" aria-label="Next portfolio company leads: 5 to 12 new ventures to be launched">
+        <div class="nx-hd"><p class="nx-flag"><svg class="ph-flag" viewBox="0 0 180 90" role="img" aria-label="Philippine flag"><rect width="180" height="45" fill="#0038A8"/><rect y="45" width="180" height="45" fill="#CE1126"/><polygon points="0,0 77.9,45 0,90" fill="#fff"/><g fill="#FCD116"><circle cx="26" cy="45" r="7.5"/></g><g stroke="#FCD116" stroke-width="3" stroke-linecap="round"><path d="M36.0 45.0L43.0 45.0" /><path d="M33.1 52.1L38.0 57.0" /><path d="M26.0 55.0L26.0 62.0" /><path d="M18.9 52.1L14.0 57.0" /><path d="M16.0 45.0L9.0 45.0" /><path d="M18.9 37.9L14.0 33.0" /><path d="M26.0 35.0L26.0 28.0" /><path d="M33.1 37.9L38.0 33.0" /></g><g fill="#FCD116"><polygon points="8.0,3.8 9.3,7.2 12.9,7.4 10.1,9.7 11.1,13.2 8.0,11.2 4.9,13.2 5.9,9.7 3.1,7.4 6.7,7.2"/><polygon points="8.0,75.8 9.3,79.2 12.9,79.4 10.1,81.7 11.1,85.2 8.0,83.2 4.9,85.2 5.9,81.7 3.1,79.4 6.7,79.2"/><polygon points="64.0,39.8 65.3,43.2 68.9,43.4 66.1,45.7 67.1,49.2 64.0,47.2 60.9,49.2 61.9,45.7 59.1,43.4 62.7,43.2"/></g></svg></p><h3>Next portfolio company leads</h3><div class="nx-stat sB"><b>5 TO 12</b><span>New ventures to be launched</span></div></div>
+        <ul class="seats"><li class="seat" style="--c:var(--cream);--qc:var(--navy);--d:0.00s"><span class="q" aria-hidden="true">?</span><i></i><i></i></li><li class="seat" style="--c:var(--mus);--qc:var(--navy);--d:0.22s"><span class="q" aria-hidden="true">?</span><i></i><i></i></li><li class="seat" style="--c:#D9643E;--qc:#fff;--d:0.44s"><span class="q" aria-hidden="true">?</span><i></i><i></i></li><li class="seat" style="--c:#4E95BA;--qc:#fff;--d:0.66s"><span class="q" aria-hidden="true">?</span><i></i><i></i></li><li class="seat" style="--c:var(--cream);--qc:var(--navy);--d:0.88s"><span class="q" aria-hidden="true">?</span><i></i><i></i></li><li class="seat later" style="--c:var(--mus);--qc:var(--navy);--d:1.10s"><span class="q" aria-hidden="true">?</span><i></i><i></i></li><li class="seat later" style="--c:#D9643E;--qc:#fff;--d:1.32s"><span class="q" aria-hidden="true">?</span><i></i><i></i></li><li class="seat later" style="--c:#4E95BA;--qc:#fff;--d:1.54s"><span class="q" aria-hidden="true">?</span><i></i><i></i></li><li class="seat later" style="--c:var(--cream);--qc:var(--navy);--d:1.76s"><span class="q" aria-hidden="true">?</span><i></i><i></i></li><li class="seat later" style="--c:var(--mus);--qc:var(--navy);--d:1.98s"><span class="q" aria-hidden="true">?</span><i></i><i></i></li><li class="seat later" style="--c:#D9643E;--qc:#fff;--d:2.20s"><span class="q" aria-hidden="true">?</span><i></i><i></i></li><li class="seat later" style="--c:#4E95BA;--qc:#fff;--d:2.42s"><span class="q" aria-hidden="true">?</span><i></i><i></i></li></ul>
+      </div>
+    </div>
+  </section></template>
+<script>(function(){const host=document.getElementById('ffg-why-host');if(!host||host.shadowRoot)return;const ROOT=host.attachShadow({mode:'open'});
+ROOT.appendChild(document.getElementById('ffg-why-tpl').content.cloneNode(true));
+
+/* ---------------- copy ---------------- */
+const LINES = {
+  asis: [
+    'We are looking to fund any project/business idea that could <b>help nonprofits</b>.',
+    'The hackathon is our way to get to know the business leaders that will drive these ideas, their approach + how they work. We are looking to invest in the right businesses with <b>stellar leaders</b>.',
+    'For the businesses we back, we give <b>capital</b> for the business to run + help with marketing, reaching clients, networking + mentorship from our advisors in the nonprofit space'],
+  edit: [
+    'We are looking to fund any project or business idea that could <b>help nonprofits</b>.',
+    'The hackathon is our way to get to know the business leaders that will drive these ideas, their approach and how they work. We are looking to invest in the right businesses with <b>stellar leaders</b>.',
+    'For the businesses we back, we give <b>capital</b> for the business to run and help with marketing, reaching clients, networking and mentorship from our advisors in the nonprofit space.'],
+  concise: [
+    'We are looking to fund any project or business idea that could <b>help nonprofits</b>.',
+    'The hackathon is how we get to know the leaders who will drive these ideas. We invest in the right businesses with <b>stellar leaders</b>.',
+    'For the businesses we back: <b>capital</b> to run, plus help with marketing, reaching clients, networking and mentorship from our advisors in the nonprofit space.']
+};
+
+/* ---------------- people: info-session people, photos and titles; LinkedIn from foundryforgood.com/team (Dec 3) ---------------- */
+const P = 'assets/why/people/', L = 'assets/why/logos/';
+const LH = {'logo-tradewing.png':19,'logo-getting-attention.png':21,'logo-ecardwidget.png':18,'logo-fuller-focus.png':11,'logo-adv-dataro.png':12,'logo-adv-kellen.png':16,'logo-adv-boardable.svg':14,'logo-adv-finquery.png':21,'logo-dtd-trim.png':21,'logo-nexus.png':18,'logo-nxunite.png':22,'logo-dtd.png':18};
+const GROUPS = [
+ {k:'g3', label:'Investment partners', dot:'var(--mus)', people:[
+  {f:'adam-weinger', n:'Adam Weinger', r:'Founder & President', lg:'logo-dtd-trim.png', co:'Double the Donation', li:'https://www.linkedin.com/in/adamjweinger/'},
+  {f:'rafi-norberg', n:'Rafi Norberg', r:'President', lg:'logo-nexus.png', co:'Nexus Marketing', li:'https://www.linkedin.com/in/rafinorberg/'},
+  {f:'kanwei-li', n:'Kanwei Li', r:'CTO', lg:'logo-dtd-trim.png', co:'Double the Donation', li:'https://www.linkedin.com/in/kanwei-li-242182109/'}]},
+ {k:'g4', label:'Portfolio company leads', dot:'var(--rust)', people:[
+  {f:'lomesh-shah', n:'Lomesh Shah', r:'CEO', lg:'logo-tradewing.png', co:'Tradewing', li:'https://www.linkedin.com/in/lomesh-shah/'},
+  {f:'jessica-king', n:'Jessica King', r:'Director', lg:'logo-getting-attention.png', co:'Getting Attention', li:'https://www.linkedin.com/in/jessica-king-gettingattn/'},
+  {f:'tim-badolato', n:'Tim Badolato', r:'CEO', lg:'logo-ecardwidget.png', co:'eCardWidget', li:'https://www.linkedin.com/in/timbadolato/'},
+  {f:'alexander-bushe', n:'Alexander Bushe', r:'CEO', lg:'logo-fuller-focus.png', co:'Fuller Focus', li:'https://www.linkedin.com/in/alexander-bushe-%F0%9F%93%8A-973362b4/'}]},
+ {k:'g4', label:'Advisors', dot:'var(--teal)', people:[
+  {f:'salvatore-salpietro', n:'Salvatore Salpietro', r:'Chief Growth Officer', lg:'logo-adv-dataro.png', co:'Dataro', li:'https://www.linkedin.com/in/salvatoresalpietro/'},
+  {f:'travis-rush', n:'Travis Rush', r:'CEO', lg:'logo-adv-kellen.png', co:'Kellen', li:'https://www.linkedin.com/in/travis-rush-b3083315/'},
+  {f:'steve-johns', n:'Steve Johns', r:'CEO', lg:'logo-adv-boardable.svg', co:'Boardable', li:'https://www.linkedin.com/in/stevejohns3/'},
+  {f:'jacob-fabbri', n:'Jacob Fabbri', r:'CMO', lg:'logo-adv-finquery.png', co:'FinQuery', li:'https://www.linkedin.com/in/jacob-fabbri'}]}
+];
+const LI_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45z"/></svg>';
+const personHTML = p => `<a class="pp" href="${p.li}" target="_blank" rel="noopener noreferrer" aria-label="${p.n}, ${p.r}, ${p.co}, on LinkedIn (opens in a new tab)">
+  <span class="phw"><img class="ph" src="${P}${p.f}.jpg" alt=""><span class="li">${LI_SVG}</span></span>
+  <span class="nm">${p.n}</span><span class="rl">${p.r}</span>
+  <span class="lgw"><img class="lg" src="${L}${p.lg}" alt="" style="height:${LH[p.lg]||16}px"></span></a>`;
+ROOT.querySelectorAll('[data-people]').forEach(el => el.innerHTML = GROUPS.map(g =>
+  `<div class="grp ${g.k}"><h3><i style="background:${g.dot}"></i>${g.label}</h3><div class="faces">${g.people.map(personHTML).join('')}</div></div>`).join(''));
+
+/* ---------------- the flywheel ---------------- */
+// Concepts: the five engines under "Tap Into the FFG Advantage" (venturestudio.foundryforgood.com home, read Nov 30).
+const CONCEPTS = [
+  {t:'Marketing & Growth Engine', c:'#E3A73B', d:'M4 14l5-5 4 4 7-7M14 6h6v6'},
+  {t:'Product & Business Strategy Support', c:'#2F6E8F', d:'M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.5 6.7 19.4l1.2-6L3.4 9.3l6-.7z'},
+  {t:'Finance & Back-Office', c:'#B5502D', d:'M4 18V9M10 18V5M16 18v-7M21 18H3'},
+  {t:'Network & Partnerships', c:'#E3A73B', d:'M7 8a3 3 0 1 0 0-.01M17 8a3 3 0 1 0 0-.01M12 17a3 3 0 1 0 0-.01M9 10l2 4M15 10l-2 4M10 8h4'},
+  {t:'Sector Advisors', c:'#2F6E8F', d:'M12 3a4 4 0 1 1 0 8 4 4 0 0 1 0-8zM4 21c0-4 3.6-7 8-7s8 3 8 7'}];
+// Brands: the seven portfolio logo cards in the approved hype video (I_CARDS). Logos only: no revenue, no client counts.
+// Photos: Pexels License, sources in hype-video/photo-picks/SOURCES.md (Dec 2 section).
+const SP = 'assets/why/stock/';
+['marketing.jpg','strategy.jpg','finance.jpg','network.jpg','advisors-ffg.jpg'].forEach((f,i) => CONCEPTS[i].img = f);
+const BRANDS = [['logo-dtd.png','Double the Donation'],['logo-getting-attention.png','Getting Attention'],['logo-nxunite.png','NXUnite'],['logo-tradewing.png','Tradewing'],['logo-ecardwidget.png','eCardWidget'],['logo-fuller-focus.png','Fuller Focus'],['logo-nexus.png','Nexus Marketing']];
+
+const cl = (x,a=0,b=1) => Math.min(b,Math.max(a,x));
+const prog = (t,s,d) => cl((t-s)/d);
+const E = p => 1-Math.pow(1-p,3);
+const IO = p => p<.5 ? 4*p*p*p : 1-Math.pow(-2*p+2,3)/2;
+const BACK = p => {const c=1.70158, c3=c+1; return 1+c3*Math.pow(p-1,3)+c*Math.pow(p-1,2);};
+const lerp = (a,b,k) => a+(b-a)*k;
+// the 3D FFG mark: stacked copies of the mark, front to back from FFG orange to deep rust (shading baked in, like the hype video)
+const markSvg = col => 'data:image/svg+xml;utf8,'+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200"><g fill="none" stroke="${col}" stroke-width="13.5" stroke-linecap="round" stroke-linejoin="round"><path id="c" d="M79 17 L100 65.5 L121 17"/>`+[45,90,135,180,225,270,315].map(a=>`<use href="#c" transform="rotate(${a} 100 100)"/>`).join('')+'</g></svg>');
+const mix = (a,b,k) => '#'+[0,2,4].map(i=>Math.round(lerp(parseInt(a.substr(i+1,2),16),parseInt(b.substr(i+1,2),16),k)).toString(16).padStart(2,'0')).join('');
+
+const LBL_MARK = '<svg viewBox="0 0 200 200" aria-hidden="true"><g fill="none" stroke="#FE8555" stroke-width="16" stroke-linecap="round" stroke-linejoin="round">' + [0,45,90,135,180,225,270,315].map(a => `<path d="M79 17 L100 65.5 L121 17" transform="rotate(${a} 100 100)"/>`).join('') + '</g></svg>';
+const T = 15;            // one loop, seconds
+const P1 = 6.4, POP = 7.2, P3 = 13.6, END = 14.5;
+function Flywheel(stage){
+  stage.innerHTML = `<div class="fw-label"></div><div class="fw-glow"></div><div class="fw-ring"></div><div class="fw-3d"><div class="fw-in"></div></div>`;
+  stage.setAttribute('role','img');
+  stage.setAttribute('aria-label','The Foundry for Good flywheel: marketing and growth, product and strategy, finance and back-office, network and partnerships, and sector advisors around the businesses we back: Double the Donation, Getting Attention, NXUnite, Tradewing, eCardWidget, Fuller Focus and Nexus Marketing.');
+  const $ = s => stage.querySelector(s);
+  const inner = $('.fw-in'), N = 14;
+  for (let i = N-1; i >= 0; i--) { const k = i/(N-1), im = new Image(); im.alt=''; im.src = markSvg(mix('#FFFFFF','#737373',k)); im.dataset.k = k; inner.appendChild(im); }
+  const chips = CONCEPTS.map(c => { const d = document.createElement('div'); d.className='fw-card';
+    d.innerHTML = `<img src="${SP}${c.img}" alt=""><span><i style="background:${c.c}"></i>${c.t}</span>`; stage.appendChild(d); return d; });
+  const tiles = BRANDS.map(([f,n]) => { const d = document.createElement('div'); d.className='fw-tile'; d.innerHTML = `<img src="${L}${f}" alt="">`; stage.appendChild(d); return d; });
+  const label = $('.fw-label'); let W, H, cx, cy, ms, rx, ry, tw, th;
+  function size(){ const r = stage.getBoundingClientRect(); W=r.width; H=r.height; cx=W/2; cy=H/2+8; ms=Math.min(W,H)*(W<420?.22:.30);
+    rx = W*.36; ry = H*.38; tw = Math.max(92, Math.min(140, W*.21)); th = tw*.46; stage.style.setProperty('--cw', Math.round(Math.max(112, Math.min(150, W*.25)))+'px');
+    const g=$('.fw-glow'); g.style.width=g.style.height=ms*2.6+'px'; g.style.left=cx-ms*1.3+'px'; g.style.top=cy-ms*1.3+'px';
+    const ring=$('.fw-ring'); ring.style.width=ring.style.height=ms*1.1+'px'; ring.style.left=cx-ms*.55+'px'; ring.style.top=cy-ms*.55+'px';
+    const w3=$('.fw-3d'); w3.style.width=w3.style.height=ms+'px'; w3.style.left=cx-ms/2+'px'; w3.style.top=cy-ms/2+'px';
+    [...inner.children].forEach(im => im.style.transform = `translateZ(${(-ms*.14*im.dataset.k).toFixed(2)}px)`);
+    tiles.forEach(t => { t.style.width=tw+'px'; t.style.height=th+'px'; }); }
+  size(); new ResizeObserver(size).observe(stage);
+  let lastLabel = '';
+  function frame(time){
+    const t = time % T;
+    // concepts: emerge from the hub, orbit, then get pulled in
+    const cIn = E(prog(t,.1,.9)), cOut = prog(t,P1,POP-P1), kc = cIn*(1-Math.pow(cOut,1.6));
+    chips.forEach((d,i) => { const a = (-90 + i*72 + time*22)*Math.PI/180, dz = (Math.sin(a)+1)/2;
+      const w = d.offsetWidth, h = d.offsetHeight;
+      d.style.opacity = (cIn*(1-cOut)*(.9+.1*dz)).toFixed(3); d.style.zIndex = 10+Math.round(dz*10);
+      d.style.transform = `translate(${cl(cx+rx*kc*Math.cos(a)-w/2,12,W-w-12)}px,${cl(cy+ry*kc*Math.sin(a)-h/2,36,H-h-(innerWidth>760?(+stage.dataset.pad||14):14))}px) scale(${(lerp(.8,1.02,dz)*(.35+.65*kc)).toFixed(3)}) rotate(${i%2?2.5:-2.5}deg)`; });
+    // the pop, then the seven brands fly out and orbit (tiles at the back are smaller)
+    const pop = prog(t,POP,.8), tOut = prog(t,P3,END-P3);
+    tiles.forEach((d,i) => { const p = prog(t,POP+.08+i*.1,.5), k = lerp(.2,1,E(p))*(1-Math.pow(tOut,1.6));
+      const a = (-90 + i*360/7 + Math.max(0,t-POP)*26)*Math.PI/180, dz = (Math.sin(a)+1)/2;
+      d.style.opacity = (cl(p*3)*(1-tOut)*(.9+.1*dz)).toFixed(3); d.style.zIndex = 10+Math.round(dz*10);
+      d.style.transform = `translate(${cl(cx+rx*1.02*k*Math.cos(a)-tw/2,8,W-tw-8)}px,${cl(cy+ry*1.02*k*Math.sin(a)-th/2,34,H-th-(innerWidth>760?(+stage.dataset.pad||8):8))}px) scale(${(lerp(.74,1.06,dz)*(.5+.5*BACK(p))).toFixed(3)})`; });
+    // the flywheel: always turning, speeds up as the concepts go in, kicks at the pop
+    const spin = time*38 + 220*IO(prog(t,P1,POP-P1+.6)) + 140*IO(prog(t,P3,END-P3+.4));
+    const kick = Math.sin(Math.PI*prog(t,POP-.1,.6)), breathe = Math.sin(time*2.2)*.02;
+    inner.style.transform = `rotateX(${24+6*Math.sin(time*.7)}deg) rotateY(${-16*Math.sin(time*.5)}deg) rotateZ(${spin}deg) scale(${1+.16*kick+breathe})`;
+    const g = $('.fw-glow'); g.style.opacity = (.55+.45*kick+.1*Math.sin(time*2.2)).toFixed(3); g.style.transform = `scale(${1+.25*kick})`;
+    const ring = $('.fw-ring'); ring.style.opacity = (t>POP-.05 ? .9*(1-pop) : 0).toFixed(3); ring.style.transform = `scale(${1+2.6*E(pop)})`;
+    const want = t < POP-.3 || t > END ? 'The FFG Advantage' : 'Our portfolio companies';
+    if (want !== lastLabel) { lastLabel = want; label.style.opacity = 0; setTimeout(() => { label.innerHTML = LBL_MARK + want; label.style.opacity = 1; }, 300); }
+  }
+  return frame;
+}
+
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const wheels = [...ROOT.querySelectorAll('[data-flywheel]')].map(st => ({st, frame: Flywheel(st), on: false}));
+const io = new IntersectionObserver(es => es.forEach(e => { const w = wheels.find(x => x.st === e.target); w.on = e.isIntersecting; }), {rootMargin:'80px'});
+wheels.forEach(w => io.observe(w.st));
+const t0 = performance.now();
+const params = new URLSearchParams(location.search);
+let fixedT = params.has('t') ? +params.get('t') : (reduce ? 3 : null);   // ?t=10 freezes a frame (used for screenshots)
+if (reduce && !params.has('t')) setInterval(() => { fixedT = fixedT === 3 ? 10 : 3; wheels.forEach(w => w.frame(fixedT)); }, 6000);
+function tick(now){ const s = fixedT !== null ? fixedT : (now - t0)/1000; wheels.forEach(w => (w.on || fixedT !== null) && w.frame(s)); if (fixedT === null) requestAnimationFrame(tick); }
+requestAnimationFrame(tick);
+
+
+ROOT.querySelectorAll('[data-line]').forEach(el => el.innerHTML = LINES.asis[+el.dataset.line-1]);
+
+})();</script>
+</div></body></html>
