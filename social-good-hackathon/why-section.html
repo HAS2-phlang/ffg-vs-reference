@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Why we're running this hackathon (section source)</title><link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800&family=Inter:wght@400;500;600;700&family=Anton&family=Kaushan+Script&display=swap" rel="stylesheet"></head><body style="margin:0;background:#F7F4EE;font-family:Inter,sans-serif"><div style="max-width:1216px;margin:0 auto;padding:0 24px">
-<!-- FFG Social Good Hackathon: "Why we're running this hackathon" (Dec 3, built from Why section - Dec 3 v22.html).
+<!-- FFG Social Good Hackathon: "Why we're running this hackathon" (Dec 3, built from Why section - Dec 3 v23.html).
      Goes inside #about, right after the "On the day, you build with your team..." pill. -->
 <div id="ffg-why-host" style="display:block"></div>
 <template id="ffg-why-tpl"><style>
@@ -266,6 +266,9 @@ details.copy{margin-top:8px}details.copy summary{cursor:pointer;font:700 13.5px 
 @container why (max-width:1150px){.nx-hd{align-items:center;gap:16px}.nx-hd h3{margin-bottom:0}.nx-stat.sB{display:flex;align-items:center;gap:14px}.nx-stat.sB span{margin-top:0}}
 @container why (max-width:640px){.nx-stat.sB{flex-wrap:wrap}.nx-stat.sB b{font-size:30px}}
 
+/* v23: photo-card labels scale with the card */
+.fw-card span{font-size:clamp(9.5px,calc(var(--cw) * .09),11px);line-height:1.15}
+
 :host{display:block} .wrap{max-width:none;padding:0} .why{padding:44px 0 52px}</style><section class="why A H4 R" aria-label="Why we're running this hackathon">
     <div class="wrap">
       
@@ -370,7 +373,7 @@ function Flywheel(stage){
   const tiles = BRANDS.map(([f,n]) => { const d = document.createElement('div'); d.className='fw-tile'; d.innerHTML = `<img src="${L}${f}" alt="">`; stage.appendChild(d); return d; });
   const label = $('.fw-label'); let W, H, cx, cy, ms, rx, ry, tw, th;
   function size(){ const r = stage.getBoundingClientRect(); W=r.width; H=r.height; cx=W/2; cy=H/2+8; ms=Math.min(W,H)*(W<420?.22:.30);
-    rx = W*.36; ry = H*.38; tw = Math.max(92, Math.min(140, W*.21)); th = tw*.46; stage.style.setProperty('--cw', Math.round(Math.max(112, Math.min(150, W*.25)))+'px');
+    rx = W*.36; ry = H*.38; tw = Math.max(92, Math.min(140, W*.21)); th = tw*.46; stage.style.setProperty('--cw', Math.round(Math.max(84, Math.min(124, W*.2)))+'px');
     const g=$('.fw-glow'); g.style.width=g.style.height=ms*2.6+'px'; g.style.left=cx-ms*1.3+'px'; g.style.top=cy-ms*1.3+'px';
     const ring=$('.fw-ring'); ring.style.width=ring.style.height=ms*1.1+'px'; ring.style.left=cx-ms*.55+'px'; ring.style.top=cy-ms*.55+'px';
     const w3=$('.fw-3d'); w3.style.width=w3.style.height=ms+'px'; w3.style.left=cx-ms/2+'px'; w3.style.top=cy-ms/2+'px';
