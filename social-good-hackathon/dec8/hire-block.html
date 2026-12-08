@@ -1,0 +1,130 @@
+<!-- Social Good Hackathon, Dec 8: the hiring block, placed right after #ffg-why-host inside #about on /hackathon. Reference only, do not publish this file. Copy from "<section" to the last "</section>". -->
+<section class="hire-sec" aria-labelledby="hire-lead">
+<style>
+.hire-sec{--hire-navy:#16323E;--hire-ink:#10262F;--hire-rust:#B5502D;--hire-gold:#E3A73B;--hire-flame:#E8906B;--hire-cream:#F7F4EE;--hire-sand:#EDE3D0;display:block;box-sizing:border-box;width:100%;max-width:1216px;margin:0 auto;padding:0 24px 56px;color:var(--hire-ink);font:400 16px/1.5 Inter,system-ui,sans-serif;text-align:left}
+.hire-sec *,.hire-sec *::before,.hire-sec *::after{box-sizing:border-box}
+.hire-sec .hire-in{position:relative;margin:0 0 0 28px;padding:30px 0 0 64px;max-width:1040px}
+/* the elbow: this point hangs off the "Why we're running this hackathon" block above */
+.hire-sec .hire-in::before{content:"";position:absolute;left:0;top:-14px;width:46px;height:70px;border-left:3px dashed var(--hire-rust);border-bottom:3px dashed var(--hire-rust);border-bottom-left-radius:20px}
+.hire-sec .hire-in::after{content:"";position:absolute;left:41px;top:49px;width:12px;height:12px;border-radius:50%;background:var(--hire-gold);border:2.5px solid var(--hire-ink)}
+.hire-sec .hire-kick{display:inline-block;margin:0 0 8px -2px;padding:0;font:400 25px/1.15 "Kaushan Script",cursive;color:var(--hire-rust);transform:rotate(-2deg);transform-origin:left center}
+.hire-sec .hire-lead{margin:0;padding:0;max-width:760px;font:800 25px/1.22 Archivo,Inter,sans-serif;letter-spacing:-.012em;color:var(--hire-ink);text-transform:none}
+.hire-sec .hire-lead span{background:var(--hire-gold);border-radius:9px;padding:0 7px 1px;margin:0 -3px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+
+.hire-sec .hire-grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:24px 22px;margin:28px 0 0;align-items:stretch}
+.hire-sec .hire-pay{grid-column:1 / -1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px}
+.hire-sec .hire-card{position:relative;margin:0;background:#FFFDF8;border:2.5px solid var(--hire-ink);border-radius:18px;box-shadow:5px 6px 0 var(--hire-ink);padding:22px 26px 20px;min-width:0}
+.hire-sec .hire-card.hire-a{transform:rotate(-1.2deg)}
+.hire-sec .hire-card.hire-b{transform:rotate(1deg);background:var(--hire-sand)}
+.hire-sec .hire-tag{margin:0;padding:0;font:700 13px/1.35 Inter,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--hire-ink)}
+.hire-sec .hire-num{margin:6px 0 0;padding:0;font:400 96px/1 Anton,"Archivo",sans-serif;letter-spacing:.01em;color:var(--hire-navy);white-space:nowrap}
+.hire-sec .hire-b .hire-num{color:var(--hire-rust)}
+.hire-sec .hire-num small{font:800 24px/1 Archivo,sans-serif;letter-spacing:0;color:var(--hire-ink);margin-left:5px}
+.hire-sec .hire-coin{position:absolute;right:-16px;top:-20px;width:60px;height:60px;transform:rotate(10deg)}
+
+.hire-sec .hire-off{margin:0;min-width:0;background:linear-gradient(160deg,#1B3A47,#10262F);border:2.5px solid var(--hire-ink);border-radius:18px;box-shadow:5px 6px 0 var(--hire-rust);padding:20px 22px 22px;color:var(--hire-cream)}
+.hire-sec .hire-off-h{margin:0;padding:0;font:800 23px/1.2 Archivo,sans-serif;letter-spacing:-.01em;color:var(--hire-gold)}
+.hire-sec .hire-days{list-style:none;margin:16px 0 0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.hire-sec .hire-days li{margin:0;padding:10px 10px 11px;list-style:none;border:1.5px solid rgba(247,244,238,.34);border-radius:12px;background:rgba(247,244,238,.07);font:600 13.5px/1.25 Inter,sans-serif;color:var(--hire-cream)}
+.hire-sec .hire-days li::before,.hire-sec .hire-perks li::before{content:none}
+.hire-sec .hire-days b{display:block;font:400 46px/1 Anton,Archivo,sans-serif;color:var(--hire-flame);margin:0 0 6px}
+
+.hire-sec .hire-perks{list-style:none;margin:0;padding:0;display:grid;gap:16px;grid-auto-rows:1fr;min-width:0}
+.hire-sec .hire-perks li{list-style:none;margin:0;display:flex;align-items:center;gap:15px;background:#FFFDF8;border:2.5px solid var(--hire-ink);border-radius:18px;box-shadow:5px 6px 0 var(--hire-ink);padding:15px 18px}
+.hire-sec .hire-ico{flex:none;width:54px;height:54px;border-radius:15px;border:2.5px solid var(--hire-ink);display:grid;place-items:center;transform:rotate(-4deg)}
+.hire-sec .hire-perks li:nth-child(1) .hire-ico{background:var(--hire-flame)}
+.hire-sec .hire-perks li:nth-child(2) .hire-ico{background:var(--hire-gold);transform:rotate(3deg)}
+.hire-sec .hire-perks li:nth-child(3) .hire-ico{background:var(--hire-sand)}
+.hire-sec .hire-ico svg{width:32px;height:32px;display:block}
+.hire-sec .hire-perk-h{display:block;margin:0;font:800 18px/1.2 Archivo,sans-serif;letter-spacing:-.005em;color:var(--hire-ink)}
+.hire-sec .hire-perk-p{display:block;margin:3px 0 0;font:500 14.5px/1.42 Inter,sans-serif;color:var(--hire-navy)}
+
+.hire-sec .hire-link{display:inline-flex;align-items:center;gap:9px;margin:28px 0 0;padding:11px 18px 11px 20px;background:var(--hire-gold);color:var(--hire-ink);border:2.5px solid var(--hire-ink);border-radius:999px;box-shadow:4px 5px 0 var(--hire-ink);font:800 16px/1 Archivo,sans-serif;text-decoration:none;transition:transform .15s ease,box-shadow .15s ease}
+.hire-sec .hire-link svg{width:18px;height:18px;flex:none}
+.hire-sec .hire-link:hover{transform:translate(2px,2px);box-shadow:2px 3px 0 var(--hire-ink)}
+.hire-sec .hire-link:focus-visible{outline:3px solid var(--hire-rust);outline-offset:3px}
+
+@media (max-width:1100px){
+  .hire-sec .hire-num{font-size:76px}
+}
+@media (max-width:900px){
+  .hire-sec .hire-grid{grid-template-columns:minmax(0,1fr)}
+  .hire-sec .hire-perks{grid-auto-rows:auto}
+  .hire-sec .hire-days{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .hire-sec .hire-num{font-size:60px}
+  .hire-sec .hire-num small{font-size:18px}
+}
+@media (max-width:760px){
+  .hire-sec{padding:0 16px 40px}
+  .hire-sec .hire-in{margin:0 0 0 4px;padding:22px 0 0 20px}
+  .hire-sec .hire-in::before{top:-8px;bottom:8px;height:auto;width:0;border-bottom:0;border-radius:0}
+  .hire-sec .hire-in::after{left:-5px;top:31px}
+  .hire-sec .hire-kick{font-size:22px}
+  .hire-sec .hire-lead{font-size:20px;line-height:1.26}
+  .hire-sec .hire-grid{margin-top:22px;gap:20px}
+  .hire-sec .hire-card,.hire-sec .hire-perks li{box-shadow:4px 5px 0 var(--hire-ink)}
+  .hire-sec .hire-off{box-shadow:4px 5px 0 var(--hire-rust);padding:18px 16px 18px}
+  .hire-sec .hire-off-h{font-size:20px}
+  .hire-sec .hire-days{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .hire-sec .hire-num{font-size:50px}
+  .hire-sec .hire-card{padding:18px 20px 16px}
+  .hire-sec .hire-tag{font-size:12px}
+  .hire-sec .hire-coin{right:-8px;top:-16px;width:48px;height:48px}
+}
+@media (max-width:560px){
+  .hire-sec .hire-pay{grid-template-columns:minmax(0,1fr);gap:18px}
+  .hire-sec .hire-num{font-size:clamp(44px,14.6vw,68px)}
+  .hire-sec .hire-num small{font-size:16px;margin-left:3px}
+  .hire-sec .hire-card.hire-a{transform:rotate(-.8deg)}
+  .hire-sec .hire-card.hire-b{transform:rotate(.7deg)}
+  .hire-sec .hire-perks li{padding:13px 14px;gap:13px}
+  .hire-sec .hire-ico{width:48px;height:48px}
+  .hire-sec .hire-ico svg{width:28px;height:28px}
+}
+@media (prefers-reduced-motion:reduce){.hire-sec .hire-link{transition:none}.hire-sec .hire-link:hover{transform:none}}
+</style>
+  <div class="hire-in">
+    <p class="hire-kick">We're also hiring</p>
+    <h3 class="hire-lead" id="hire-lead">It's our way to get to know potential future graduates that we want to <span>hire in Foundry for Good</span></h3>
+
+    <div class="hire-grid">
+        <div class="hire-pay">
+          <div class="hire-card hire-a">
+            <p class="hire-tag">Entry Level Roles Start At</p>
+            <p class="hire-num">PHP 100k<small>/mo</small></p>
+          </div>
+          <div class="hire-card hire-b">
+            <svg class="hire-coin" viewBox="0 0 44 44" aria-hidden="true" focusable="false"><circle cx="23.5" cy="24" r="18" fill="#10262F"/><circle cx="21" cy="21" r="18" fill="#E3A73B" stroke="#10262F" stroke-width="2.5"/><path d="M21 9.5l3.2 7 7.6.8-5.7 5.1 1.7 7.5-6.8-3.9-6.8 3.9 1.7-7.5-5.7-5.1 7.6-.8z" fill="#F7F4EE" stroke="#10262F" stroke-width="2" stroke-linejoin="round"/></svg>
+            <p class="hire-tag">Experienced Technical Roles Start At</p>
+            <p class="hire-num">PHP 200k<small>/mo</small></p>
+          </div>
+        </div>
+        <div class="hire-off">
+          <p class="hire-off-h">8 Weeks Paid Time-off + 7 US Holidays</p>
+          <ul class="hire-days">
+            <li><b>25</b> Vacation Days</li>
+            <li><b>5</b> Sick Days</li>
+            <li><b>15</b> Life Leave</li>
+            <li><b>7</b> US Holidays</li>
+          </ul>
+        </div>
+
+      <ul class="hire-perks">
+        <li>
+          <span class="hire-ico"><svg viewBox="0 0 32 32" aria-hidden="true" focusable="false" fill="none" stroke="#10262F" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M16 27C9 21.5 4 17 4 11.5C4 7.9 6.8 5 10.2 5C12.6 5 14.8 6.4 16 8.6C17.2 6.4 19.4 5 21.8 5C25.2 5 28 7.9 28 11.5C28 17 23 21.5 16 27Z" fill="#F7F4EE"/><path d="M12.5 13.5h7M16 10v7" stroke="#B5502D"/></svg></span>
+          <span><span class="hire-perk-h">1:1 Donation Matching</span><span class="hire-perk-p">We match every dollar you donate to causes you care about.</span></span>
+        </li>
+        <li>
+          <span class="hire-ico"><svg viewBox="0 0 32 32" aria-hidden="true" focusable="false" fill="none" stroke="#10262F" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 28V18.5L6.2 13.4C5.6 12.3 6 11 7 10.5C8 10 9.2 10.4 9.8 11.4L12 15V6.5C12 5.4 12.9 4.5 14 4.5C15.1 4.5 16 5.4 16 6.5V5.5C16 4.4 16.9 3.5 18 3.5C19.1 3.5 20 4.4 20 5.5V7C20 5.9 20.9 5 22 5C23.1 5 24 5.9 24 7V10C24 8.9 24.9 8 26 8C27.1 8 28 8.9 28 10V18C28 21 26.5 23 25 24.5V28Z" fill="#F7F4EE"/><path d="M16 6.5V14M20 7V14M24 10V14.5" /></svg></span>
+          <span><span class="hire-perk-h">Volunteer Grants</span><span class="hire-perk-p">Get grants for the nonprofits where you give your time.</span></span>
+        </li>
+        <li>
+          <span class="hire-ico"><svg viewBox="0 0 32 32" aria-hidden="true" focusable="false" fill="none" stroke="#10262F" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="7.5" cy="21.5" r="5" fill="#F7F4EE"/><circle cx="24.5" cy="21.5" r="5" fill="#F7F4EE"/><path d="M7.5 21.5L12.5 11H21L24.5 21.5M12.5 11L17 21.5H7.5M21 11L17 21.5" stroke="#B5502D"/><path d="M10.5 8H14M19.5 7.5H23" /></svg></span>
+          <span><span class="hire-perk-h">Run/Walk/Ride</span><span class="hire-perk-p">We sponsor your charity runs, walks, and rides.</span></span>
+        </li>
+      </ul>
+    </div>
+
+    <a class="hire-link" href="https://careers.foundryforgood.com/" target="_blank" rel="noopener">See open roles<svg viewBox="0 0 20 20" aria-hidden="true" focusable="false" fill="none" stroke="#10262F" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10h12M11 5l5 5-5 5"/></svg></a>
+  </div>
+</section>
