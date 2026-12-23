@@ -409,7 +409,7 @@
 :root{--e-in:cubic-bezier(.2,.8,.2,1);--e-land:cubic-bezier(.2,.85,.25,1.08);--e-pop:cubic-bezier(.2,.9,.3,1.5);--e-draw:cubic-bezier(.45,.1,.4,1)}
 .lv svg :where([class]){transform-box:fill-box;transform-origin:center}
 @media(prefers-reduced-motion:reduce){:is(.host,.lv,.pinned,.deck,.versus) *{animation:none!important;transition:none!important}}
-.lv.arm:not(.on) *{animation-play-state:paused!important}.lv.arm.on:not(.run) *{animation-play-state:paused!important}
+.lv.arm:not(.on) *{animation-play-state:paused!important}
 .t-navy{--tone:#10262F;--th:#fff;--tb:#D5DEE1;--te:#E8906B;--tl:#F0A98A;--rule:rgba(195,210,216,.24)}
 .t-slate{--tone:#234656;--th:#fff;--tb:#E1E9EC;--te:#F5C0A6;--tl:#F5C0A6;--rule:rgba(231,238,240,.26)}
 .t-rust{--tone:#A94826;--th:#fff;--tb:#FFF1E8;--te:#FFD5BF;--tl:#FFE0CF;--rule:rgba(255,241,232,.32)}

@@ -17,3 +17,4 @@
 @media(min-width:1001px){.p-platform .laid>:first-child{position:sticky;top:104px}}
 @media(min-width:1001px){.p-platform.gc.gc .why .gc-side{grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(36px,4.6vw,68px)}}
 .p-platform .roll{overflow:hidden}.p-platform .roll .lv,.p-platform .roll .lv svg{display:block;width:100%;height:auto}
+.p-platform.gc img.gc-pic{width:100%;height:auto}
