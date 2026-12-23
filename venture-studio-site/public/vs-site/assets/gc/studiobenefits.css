@@ -27,4 +27,7 @@
 .p-studiobenefits .sb-all{overflow-x:clip}.p-studiobenefits .sb-box{display:block}.p-studiobenefits .sb-box .lv svg{overflow:hidden}
 @media(min-width:1001px){.p-studiobenefits .sb-top{align-items:end}.p-studiobenefits .sb-box{margin-right:calc(-1*max(40px,(100vw - 1160px)/2))}.p-studiobenefits .sb-box .lv,.p-studiobenefits .sb-box .lv svg{width:100%}}
 @media(max-width:1000px){.p-studiobenefits .sb-box{margin-right:-24px}}
-.p-studiobenefits .sb-all .coz .cp-h{display:none}
+.p-studiobenefits .sb-all .coz .cof-ga .cp-h{display:none}
+.p-studiobenefits .sb-all .cof-tradewing .cp-h{--x:69!important;--y:16!important;--w:24!important}
+.p-studiobenefits .sb-all .cof-ecard .cp-h{--x:3!important;--y:42!important;--w:21!important}
+.p-studiobenefits .sb-all .cof-focus .cp-h{--x:17!important;--y:46!important;--w:23!important}

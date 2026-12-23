@@ -22,7 +22,7 @@ The approved redesign of the Venture Studio pages, ready to be served 1:1. Same 
 
 - `pages/`: one complete HTML document per address (its own `<head>`, header, footer).
 - `public/vs-site/`: every stylesheet, script, picture, font and video those pages use, and nothing else. Pages refer to them as `/vs-site/...`.
-- `FILES.txt`: size in bytes and path of all 295 files.
+- `FILES.txt`: size in bytes and path of all 306 files.
 - `venture-studio-site.zip`: the same `pages/` and `public/` folders in one download.
 
 Not included, and not to be changed: `/lets-chat`, `/hackathon` and everything under it.
