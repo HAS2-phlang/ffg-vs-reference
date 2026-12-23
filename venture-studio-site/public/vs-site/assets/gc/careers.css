@@ -45,7 +45,7 @@
 .p-careers .steps>.now .gc-eye b{color:#fff}
 .gc.p-careers .steps h3{margin:12px 0 10px;font-size:clamp(25px,2.5vw,34px)}
 .p-careers .steps p{max-width:27em;font-size:17px;line-height:1.7}
-.how-art .lv[data-step] :is(.p1,.wt,.p2,.p3,.p4,.cal,.pn){transition:transform .95s cubic-bezier(.2,.85,.25,1.05),opacity .3s}
+.how-art .lv[data-step] :is(.p1,.wt,.p2,.p3,.p4,.cal,.pn){transition:transform .55s cubic-bezier(.2,.85,.25,1.05),opacity .3s}
 .how-art [data-step="0"] .p1{opacity:0;transform:translate(-460px,120px) rotate(-26deg)}
 .how-art [data-step="0"] .wt{opacity:0;transform:translate(-260px,60px) rotate(-30deg)}
 .how-art [data-step="1"] .p1{transform:translate(118px,78px) scale(1.2) rotate(5deg)}
@@ -58,13 +58,13 @@
 .how-art [data-step="3"] .q2{transform:translate(-236px,70px) scale(1.5) rotate(-6deg);transition-delay:.32s,.32s}
 .how-art :is([data-step="0"],[data-step="1"],[data-step="2"],[data-step="3"]) :is(.p4,.cal,.pn){opacity:0;transform:translate(40px,560px) rotate(14deg)}
 .how-art [data-step="4"] .cal{transition-delay:.3s,.3s}.how-art [data-step="4"] .pn{transition-delay:.55s,.55s}
-.how-art [data-step="1"] .mn{animation:car-min 1.5s .8s cubic-bezier(.45,.05,.3,1) both}@keyframes car-min{from{stroke-dasharray:0 100}}
-.how-art [data-step="1"] .hn{animation:car-hn 1.5s .8s cubic-bezier(.45,.05,.3,1) both}@keyframes car-hn{from{transform:rotate(-120deg)}}
-.how-art [data-step="2"] .pt{stroke-dasharray:1.01 1.2;animation:car-dr 1.6s .8s cubic-bezier(.45,.1,.4,1) both}
-.how-art [data-step="4"] :is(.up,.sg,.rg){stroke-dasharray:1.01 1.2;animation:car-dr .9s .9s cubic-bezier(.45,.1,.4,1) both}.how-art [data-step="4"] .sg{animation-delay:1.7s;animation-duration:1.2s}.how-art [data-step="4"] .rg{animation-delay:1.3s;animation-duration:.6s}
+.how-art [data-step="1"] .mn{animation:car-min .6s .3s cubic-bezier(.45,.05,.3,1) both}@keyframes car-min{from{stroke-dasharray:0 100}}
+.how-art [data-step="1"] .hn{animation:car-hn .6s .3s cubic-bezier(.45,.05,.3,1) both}@keyframes car-hn{from{transform:rotate(-120deg)}}
+.how-art [data-step="2"] .pt{stroke-dasharray:1.01 1.2;animation:car-dr .65s .3s cubic-bezier(.45,.1,.4,1) both}
+.how-art [data-step="4"] :is(.up,.sg,.rg){stroke-dasharray:1.01 1.2;animation:car-dr .4s .3s cubic-bezier(.45,.1,.4,1) both}.how-art [data-step="4"] .sg{animation-delay:.55s;animation-duration:.4s}.how-art [data-step="4"] .rg{animation-delay:.42s;animation-duration:.6s}
 @keyframes car-dr{from{stroke-dashoffset:1.01}to{stroke-dashoffset:0}}
-.how-art [data-step="2"] .nd{animation:car-pop .45s cubic-bezier(.2,.9,.3,1.5) both;animation-delay:.7s}.how-art [data-step="2"] .n1{animation-delay:1.25s}.how-art [data-step="2"] .n2{animation-delay:1.75s}.how-art [data-step="2"] .n3{animation-delay:2.25s}
-.how-art [data-step="4"] .st{animation:car-pop .5s 1.7s cubic-bezier(.2,.9,.3,1.5) both}@keyframes car-pop{from{transform:scale(0)}}
+.how-art [data-step="2"] .nd{animation:car-pop .45s cubic-bezier(.2,.9,.3,1.5) both;animation-delay:.7s}.how-art [data-step="2"] .n1{animation-delay:.45s}.how-art [data-step="2"] .n2{animation-delay:.58s}.how-art [data-step="2"] .n3{animation-delay:.7s}
+.how-art [data-step="4"] .st{animation:car-pop .35s .6s cubic-bezier(.2,.9,.3,1.5) both}@keyframes car-pop{from{transform:scale(0)}}
 .p-careers .fit{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}
 .p-careers .fit .lv{overflow:hidden;border-radius:22px 0 0 22px}.p-careers .fit .no .lv{border-radius:0 22px 22px 0}
 .p-careers .yes>:not(.lv){margin-right:clamp(24px,3.4vw,50px)}.p-careers .no>:not(.lv){margin-left:clamp(24px,3.4vw,50px)}

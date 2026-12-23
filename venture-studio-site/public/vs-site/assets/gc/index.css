@@ -6,7 +6,7 @@
 .p-index .lead .lv svg{overflow:visible}
 .p-index .lead-in{position:relative;display:grid;grid-template-columns:clamp(150px,14vw,196px) minmax(0,1fr);gap:clamp(22px,2.4vw,36px);align-items:center;width:min(100%,640px);margin-left:auto;padding:clamp(34px,3.6vw,54px) clamp(24px,3.4vw,54px) clamp(40px,4.4vw,66px) 40px;background:#F1B295}
 .p-index .lead--tec .lead-in{margin:0 auto 0 0;padding-left:clamp(24px,3.4vw,54px);background:#1A3845}
-.p-index .print{display:block;padding:8px 8px 22px;background:#FFFDF8;rotate:-3deg;box-shadow:9px 11px 0 #DB9576;transition:rotate .5s cubic-bezier(.2,.8,.2,1)}.p-index .lead--tec .print{rotate:3deg;box-shadow:9px 11px 0 #10262F}
+.p-index .print{display:block;padding:9px;background:#FFFDF8;rotate:-3deg;box-shadow:9px 11px 0 #DB9576;transition:rotate .5s cubic-bezier(.2,.8,.2,1)}.p-index .lead--tec .print{rotate:3deg;box-shadow:9px 11px 0 #10262F}
 .p-index .print img{display:block;width:100%;height:auto}.p-index .lead:hover .print{rotate:0deg}
 .gc.p-index.gc .lead h3{margin:0 0 10px;font-size:clamp(25px,2.35vw,34px);line-height:1.12;color:#10262F}.p-index.gc .lead p{margin:0;font-size:17px;line-height:1.65;color:#24404C;text-wrap:pretty}
 .gc.p-index.gc .duo .lead--tec h3{color:#fff}.gc.p-index.gc .duo .lead--tec p{color:#DCE6EA}
