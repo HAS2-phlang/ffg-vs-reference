@@ -9,36 +9,36 @@ DO NOT TOUCH: /hackathon and everything under it (info session, media, apply pag
 
 STEP 1. GET THE FILES
 Everything is in one public folder, pinned to one commit:
-https://raw.githubusercontent.com/HAS2-phlang/ffg-vs-reference/b8dc5370dcb1e915b80cfa2944e6e686fa2da4e8/venture-studio-site/
+https://raw.githubusercontent.com/HAS2-phlang/ffg-vs-reference/dca7b9dc8c021e86da404e24c930ee963b1e9080/venture-studio-site/
 
 Easiest way: download this zip in your sandbox and unzip it.
-https://raw.githubusercontent.com/HAS2-phlang/ffg-vs-reference/b8dc5370dcb1e915b80cfa2944e6e686fa2da4e8/venture-studio-site/venture-studio-site.zip
-(17,032,965 bytes, sha256 9df4c505c5cf6d295c6354af150b10d724d0866491b6c4b1dbb94cf942ddc452)
+https://raw.githubusercontent.com/HAS2-phlang/ffg-vs-reference/dca7b9dc8c021e86da404e24c930ee963b1e9080/venture-studio-site/venture-studio-site.zip
+(10,294,915 bytes, sha256 0c62c531e415578fd3901c3810c907b14760a99cbe877cd08266ccbb28f9afa8)
 Then copy:
 - the zip's public/vs-site/ folder  ->  this project's public/vs-site/
 - the zip's pages/*.html  ->  src/lib/venture-studio/
 
-If you cannot unzip, read this list (size in bytes, then path, 306 files, 20,527,554 bytes in total) and download every file on it from the same folder, to the same places:
-https://raw.githubusercontent.com/HAS2-phlang/ffg-vs-reference/b8dc5370dcb1e915b80cfa2944e6e686fa2da4e8/venture-studio-site/FILES.txt
+If you cannot unzip, read this list (size in bytes, then path, 206 files, 14,230,925 bytes in total) and download every file on it from the same folder, to the same places:
+https://raw.githubusercontent.com/HAS2-phlang/ffg-vs-reference/dca7b9dc8c021e86da404e24c930ee963b1e9080/venture-studio-site/FILES.txt
 
 File rules: copy every file byte for byte, as binary. Never open a file and retype it, never shorten, format, inline, compress, resize, convert or rename it. Some pages are over 400 KB, so copy them with a download or a file command, not by writing them out. After copying, compare every file's size with FILES.txt. If any file is missing or a different size, download it again. If it still fails, stop and tell me which one.
 
 STEP 2. SERVE THE 15 PAGES
-- pages/index.html (227,444 bytes)  ->  src/lib/venture-studio/index.html  ->  served at /
-- pages/about.html (468,908 bytes)  ->  src/lib/venture-studio/about.html  ->  served at /about
-- pages/careers.html (346,460 bytes)  ->  src/lib/venture-studio/careers.html  ->  served at /careers
-- pages/faq.html (187,071 bytes)  ->  src/lib/venture-studio/faq.html  ->  served at /faq
-- pages/founders.html (152,945 bytes)  ->  src/lib/venture-studio/founders.html  ->  served at /founders
-- pages/library.html (124,708 bytes)  ->  src/lib/venture-studio/library.html  ->  served at /library
-- pages/model.html (11,074 bytes)  ->  src/lib/venture-studio/model.html  ->  served at /model
-- pages/model-businessowner.html (65,976 bytes)  ->  src/lib/venture-studio/model-businessowner.html  ->  served at /model/businessowner
-- pages/model-foundermatching.html (216,980 bytes)  ->  src/lib/venture-studio/model-foundermatching.html  ->  served at /model/foundermatching
-- pages/platform.html (30,408 bytes)  ->  src/lib/venture-studio/platform.html  ->  served at /platform
-- pages/playbook.html (421,005 bytes)  ->  src/lib/venture-studio/playbook.html  ->  served at /playbook
-- pages/portfolio.html (118,489 bytes)  ->  src/lib/venture-studio/portfolio.html  ->  served at /portfolio
-- pages/studiobenefits.html (338,671 bytes)  ->  src/lib/venture-studio/studiobenefits.html  ->  served at /studiobenefits
-- pages/team.html (20,173 bytes)  ->  src/lib/venture-studio/team.html  ->  served at /team
-- pages/vision.html (88,042 bytes)  ->  src/lib/venture-studio/vision.html  ->  served at /vision
+- pages/index.html (703,040 bytes)  ->  src/lib/venture-studio/index.html  ->  served at /
+- pages/about.html (983,347 bytes)  ->  src/lib/venture-studio/about.html  ->  served at /about
+- pages/careers.html (347,448 bytes)  ->  src/lib/venture-studio/careers.html  ->  served at /careers
+- pages/faq.html (308,998 bytes)  ->  src/lib/venture-studio/faq.html  ->  served at /faq
+- pages/founders.html (155,248 bytes)  ->  src/lib/venture-studio/founders.html  ->  served at /founders
+- pages/library.html (159,342 bytes)  ->  src/lib/venture-studio/library.html  ->  served at /library
+- pages/model.html (12,649 bytes)  ->  src/lib/venture-studio/model.html  ->  served at /model
+- pages/model-businessowner.html (160,695 bytes)  ->  src/lib/venture-studio/model-businessowner.html  ->  served at /model/businessowner
+- pages/model-foundermatching.html (368,665 bytes)  ->  src/lib/venture-studio/model-foundermatching.html  ->  served at /model/foundermatching
+- pages/platform.html (51,877 bytes)  ->  src/lib/venture-studio/platform.html  ->  served at /platform
+- pages/playbook.html (439,046 bytes)  ->  src/lib/venture-studio/playbook.html  ->  served at /playbook
+- pages/portfolio.html (260,673 bytes)  ->  src/lib/venture-studio/portfolio.html  ->  served at /portfolio
+- pages/studiobenefits.html (503,861 bytes)  ->  src/lib/venture-studio/studiobenefits.html  ->  served at /studiobenefits
+- pages/team.html (148,059 bytes)  ->  src/lib/venture-studio/team.html  ->  served at /team
+- pages/vision.html (89,328 bytes)  ->  src/lib/venture-studio/vision.html  ->  served at /vision
 
 For each address:
 - Import the HTML file as a raw string (?raw) and return it from a server GET handler with status 200 and Content-Type "text/html; charset=utf-8", exactly like /hackathon.
@@ -53,7 +53,7 @@ STEP 3. LINKS FROM /lets-chat
 
 STEP 4. CHECK BEFORE YOU SAY IT IS DONE
 1. Open all 15 addresses. Each returns 200, its HTML ends with </html>, and no request to /vs-site/... returns 404.
-2. /vs-site/img/ffg-hero-building.mp4 is 1,847,564 bytes and plays behind the headline on /.
+2. /vs-site/img/ffg-hero-building.mp4 is 1,298,154 bytes and plays behind the headline on /.
 3. /vs-site/assets/gc.css is served as text/css and /vs-site/assets/site.js as JavaScript.
 4. SAME DOCUMENT: fetch each of the 15 addresses and compare the response with the file in src/lib/venture-studio/. It must be the same text from start to end, with nothing added, removed or reformatted. If anything was added (a wrapper, a stylesheet, a script, a header or footer), remove it.
 5. SAME LOOK: with the window 1366px wide and then 390px wide (800px tall both times), open each address, scroll slowly to the bottom so every image loads, then read document.documentElement.scrollHeight. It must be within 3% of these numbers (1366px / 390px). A bigger difference means a style, font or image is not loading, so fix how the file is served. Never edit the page files to reach a number.
@@ -77,7 +77,7 @@ STEP 4. CHECK BEFORE YOU SAY IT IS DONE
 8. On /about, clicking a partner's or advisor's photo or "Background" dims the page and opens a profile card (photo, bio, logos, LinkedIn). It closes with the X, the Escape key or a click outside.
 9. /hackathon, /hackathon/info-session, /hackathon/apply and /lets-chat look and work exactly as before.
 
-Do not publish. When you finish, tell me: how many of the 306 files match FILES.txt, the 15 addresses with their status, and anything you could not match exactly.
+Do not publish. When you finish, tell me: how many of the 206 files match FILES.txt, the 15 addresses with their status, and anything you could not match exactly.
 ```
 
 ## If Lovable says it cannot download or unzip the files
@@ -88,4 +88,4 @@ Download the zip yourself, drop it into the Lovable chat, and send this:
 Here is the zip. Unzip it, copy public/vs-site/ to public/vs-site/ and pages/*.html to src/lib/venture-studio/ byte for byte, then continue with steps 2, 3 and 4.
 ```
 
-Zip: https://raw.githubusercontent.com/HAS2-phlang/ffg-vs-reference/b8dc5370dcb1e915b80cfa2944e6e686fa2da4e8/venture-studio-site/venture-studio-site.zip
+Zip: https://raw.githubusercontent.com/HAS2-phlang/ffg-vs-reference/dca7b9dc8c021e86da404e24c930ee963b1e9080/venture-studio-site/venture-studio-site.zip
