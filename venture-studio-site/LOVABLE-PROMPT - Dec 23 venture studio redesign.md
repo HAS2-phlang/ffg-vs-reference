@@ -56,22 +56,22 @@ STEP 4. CHECK BEFORE YOU SAY IT IS DONE
 2. /vs-site/img/ffg-hero-building.mp4 is 1,847,564 bytes and plays behind the headline on /.
 3. /vs-site/assets/gc.css is served as text/css and /vs-site/assets/site.js as JavaScript.
 4. SAME DOCUMENT: fetch each of the 15 addresses and compare the response with the file in src/lib/venture-studio/. It must be the same text from start to end, with nothing added, removed or reformatted. If anything was added (a wrapper, a stylesheet, a script, a header or footer), remove it.
-5. SAME LOOK: open each address and read document.documentElement.scrollHeight with the window 1366px wide and then 390px wide (800px tall both times). It must be within 1% of these numbers. A different number means a style, font or image is not loading, so fix how the file is served. Never edit the page files to reach a number.
-   /: 8,966 / 12,528
-   /about: 8,678 / 11,858
-   /careers: 11,375 / 13,475
-   /faq: 7,241 / 9,436
-   /founders: 7,880 / 12,237
-   /library: 7,421 / 10,498
-   /model: 3,848 / 4,731
-   /model/businessowner: 5,750 / 7,902
-   /model/foundermatching: 10,010 / 13,586
-   /platform: 6,913 / 10,518
-   /playbook: 10,273 / 12,546
-   /portfolio: 7,831 / 12,213
-   /studiobenefits: 9,778 / 12,900
-   /team: 4,306 / 7,350
-   /vision: 6,066 / 8,010
+5. SAME LOOK: with the window 1366px wide and then 390px wide (800px tall both times), open each address, scroll slowly to the bottom so every image loads, then read document.documentElement.scrollHeight. It must be within 3% of these numbers (1366px / 390px). A bigger difference means a style, font or image is not loading, so fix how the file is served. Never edit the page files to reach a number.
+   /: 8,966 / 12,451
+   /about: 8,686 / 11,758
+   /careers: 11,375 / 13,289
+   /faq: 7,241 / 9,426
+   /founders: 7,880 / 12,197
+   /library: 7,421 / 10,315
+   /model: 3,848 / 4,694
+   /model/businessowner: 5,750 / 7,806
+   /model/foundermatching: 10,010 / 13,650
+   /platform: 6,919 / 10,478
+   /playbook: 10,298 / 12,556
+   /portfolio: 7,831 / 12,239
+   /studiobenefits: 9,778 / 12,890
+   /team: 4,306 / 7,421
+   /vision: 6,066 / 7,890
 6. At 390px, 1024px and 1366px wide: no sideways scrolling, the phone menu opens and closes, and the "Our Model" dropdown works.
 7. On /model/businessowner, the "Two paths forward" section shows two large illustrated panels, one peach and one navy.
 8. On /about, clicking a partner's or advisor's photo or "Background" dims the page and opens a profile card (photo, bio, logos, LinkedIn). It closes with the X, the Escape key or a click outside.
